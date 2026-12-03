@@ -564,8 +564,7 @@ body{
 
     color:#fff;
 
-    padding:
-        32px 4% 21px;
+    padding:        32px 4% 21px;
 
 }
 
@@ -1131,8 +1130,7 @@ body{
 
     .list-shop-btn{
 
-        padding:
-            0 12px;
+        padding:            0 12px;
 
         font-size:11px;
 
@@ -1601,9 +1599,203 @@ body{
 .bottom-nav-item[href="ads.html"] {
     display: none !important;
 }
-  
-</style>
 
+
+/* =====================================================
+   PYNCODE REGISTER BUTTON POSITION FIX
+===================================================== */
+
+.pyncode-banner-stack .pyncode-image-banner {
+    position: relative;
+}
+
+.pyncode-register-cta {
+    position: absolute !important;
+    z-index: 10;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    box-sizing: border-box !important;
+
+    height: 14% !important;
+    min-height: 0 !important;
+
+    padding: 0 8px !important;
+
+    border: 0;
+    border-radius: 999px;
+
+    background: linear-gradient(
+        105deg,
+        #ff7900,
+        #ff4948,
+        #f00067
+    );
+
+    color: #fff !important;
+    text-decoration: none !important;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(10px, 1.5vw, 17px);
+    font-weight: 900;
+
+    white-space: nowrap;
+    text-align: center;
+
+    box-shadow: 0 5px 16px rgba(239,55,70,.3);
+
+    animation: pyncodeCtaPulse 1.7s ease-in-out infinite;
+}
+
+/* QR STORE */
+.qr-image-banner .pyncode-register-cta {
+    left: 7% !important;
+    top: 67% !important;
+    width: 48% !important;
+    right: auto !important;
+}
+
+/* SHOP */
+.shop-image-banner .pyncode-register-cta {
+    left: 43% !important;
+    top: 72% !important;
+    width: 51% !important;
+    right: auto !important;
+}
+
+/* SERVICE PROVIDER */
+.service-image-banner .pyncode-register-cta {
+    left: 50% !important;
+    top: 75% !important;
+    width: 46% !important;
+    right: auto !important;
+}
+
+.pyncode-register-cta::after {
+    content: "➜";
+    font-size: 1.2em;
+}
+
+.pyncode-register-cta:active {
+    transform: scale(.96);
+}
+
+@keyframes pyncodeCtaPulse {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: .85;
+        filter: brightness(1.15);
+    }
+}
+
+@media(max-width:700px) {
+
+    .pyncode-register-cta {
+        font-size: clamp(9px, 2.5vw, 14px);
+        padding: 0 5px !important;
+        height: 14% !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .pyncode-register-cta {
+        animation: none;
+    }
+}
+/* PREMIUM REGISTER BUTTON */
+
+.pyncode-register-cta {
+    position: absolute !important;
+    z-index: 10;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: auto !important;
+    max-width: 52%;
+    min-width: 220px;
+    height: 54px !important;
+    min-height: 54px !important;
+
+    padding: 0 22px !important;
+
+    border: 2px solid rgba(255,255,255,.85);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        110deg,
+        #ff8500,
+        #ff4c45,
+        #f00070
+    );
+
+    color: #fff !important;
+    text-decoration: none !important;
+
+    font: 900 15px Arial, sans-serif;
+    white-space: nowrap;
+
+    box-shadow:
+        0 7px 18px rgba(255,65,85,.30),
+        inset 0 1px 2px rgba(255,255,255,.4);
+
+    animation: premiumRegisterPulse 1.8s ease-in-out infinite;
+}
+
+.pyncode-register-cta::after {
+    content: "➜";
+    font-size: 22px;
+    transition: transform .25s ease;
+}
+
+.pyncode-register-cta:active {
+    transform: scale(.94);
+}
+
+.pyncode-register-cta:hover::after {
+    transform: translateX(5px);
+}
+
+@keyframes premiumRegisterPulse {
+    0%,100% {
+        box-shadow:
+            0 7px 18px rgba(255,65,85,.30),
+            inset 0 1px 2px rgba(255,255,255,.4);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 6px rgba(255,90,70,.13),
+            0 10px 25px rgba(255,65,85,.45);
+    }
+}
+
+@media(max-width:700px) {
+    .pyncode-register-cta {
+        min-width: 0;
+        max-width: 52%;
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 0 10px !important;
+        gap: 5px;
+        font-size: 11px;
+        border-radius: 13px;
+    }
+
+    .pyncode-register-cta::after {
+        font-size: 16px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -1654,7 +1846,7 @@ body{
     </div>
 
 </header>
-  
+
 <!-- PYNCODE HOME ACTION BANNERS -->
 <section class="pyncode-banner-stack" aria-label="Pyncode services">
 
@@ -1665,6 +1857,7 @@ body{
            alt="Pyncode QR Store — Your Online Shopping Marketplace. Scan Your Store Online. Register Now."
            loading="eager">
     </a>
+    <a class="pyncode-register-cta" href="live-qr-create-account.html" aria-label="Click here to register your QR Store">Click Here to Register</a>
   </article>
 
   <!-- LIST YOUR SHOP IMAGE BANNER -->
@@ -1674,6 +1867,7 @@ body{
            alt="List Your Shop on Pyncode. Register Your Shop and Reach More Customers."
            loading="lazy">
     </a>
+    <a class="pyncode-register-cta" href="list-your-shop.html" aria-label="Click here to register your shop">Click Here to Register</a>
   </article>
 
   <!-- LIST YOUR SERVICE IMAGE BANNER -->
@@ -1683,6 +1877,7 @@ body{
            alt="List Your Service on Pyncode. Register Your Service and Reach More Customers."
            loading="lazy">
     </a>
+    <a class="pyncode-register-cta" href="list-your-service.html" aria-label="Click here to register as a service provider">Click Here to Register</a>
   </article>
 
 </section>
@@ -2166,4 +2361,3 @@ if(
 </body>
 
 </html>
-
