@@ -364,57 +364,13 @@ body{
     max-width:560px;
 }
 
-.location-button{
 
-    min-height:46px;
 
-    padding:0 14px;
 
-    border:
-        1px solid #ffd2b4;
 
-    border-radius:12px;
 
-    background:
-        var(--primary-soft);
 
-    color:
-        var(--primary-dark);
 
-    font-size:12px;
-
-    font-weight:800;
-
-    white-space:nowrap;
-
-    cursor:pointer;
-
-    transition:.2s ease;
-}
-
-.location-button:hover{
-
-    background:#ffe7d5;
-
-    border-color:
-        var(--primary);
-}
-
-.location-button:disabled{
-
-    opacity:.65;
-
-    cursor:not-allowed;
-}
-
-.location-button.location-active{
-
-    background:#ecfdf3;
-
-    border-color:#bbf7d0;
-
-    color:#15803d;
-}
 
 .search-wrapper{
 
@@ -937,10 +893,7 @@ body{
         max-width:none;
     }
 
-    .location-button{
 
-        width:100%;
-    }
 
     .search-wrapper{
 
@@ -1134,21 +1087,9 @@ body{
     gap:8px;
 }
 
-.location-button{
-    min-height:42px;
-    padding:0 13px;
-    border:1px solid #ffd6c2;
-    border-radius:11px;
-    background:#fff4ed;
-    color:#df592d;
-    font-size:12px;
-}
 
-.location-button.location-active{
-    background:#ecfdf3;
-    border-color:#bbf7d0;
-    color:#15803d;
-}
+
+
 
 .search-wrapper{
     max-width:390px;
@@ -1290,7 +1231,7 @@ body{
     color:#aab2c8;
 }
 
-@media(max-width:950px){
+  @media(max-width:950px){
     .shop-grid{
         grid-template-columns:1fr;
     }
@@ -1348,10 +1289,7 @@ body{
         gap:8px;
     }
 
-    .location-button{
-        width:100%;
-        min-height:40px;
-    }
+
 
     .search-wrapper{
         max-width:none;
@@ -1523,7 +1461,7 @@ body{
 
         <p class="hero-description">
 
-            Discover nearby registered shops in this
+            Discover registered shops in this
             category and view their latest digital menu
             through Pyncode.
 
@@ -1553,17 +1491,7 @@ body{
 
 
         <div class="location-search-actions">
-
-            <button
-                id="useLocationButton"
-                type="button"
-                class="location-button"
-            >
-                📍 Use My Location
-            </button>
-
-
-            <div class="search-wrapper">
+<div class="search-wrapper">
 
                 <span class="search-icon">
                     🔎
@@ -1573,7 +1501,7 @@ body{
                 <input
                     id="shopSearch"
                     type="search"
-                    placeholder="Search nearby shops..."
+                    placeholder="Enter 6-digit pincode..."
                     autocomplete="off"
                 >
 
@@ -1591,7 +1519,7 @@ body{
 
         <div class="loading-box">
 
-            Loading nearby shops...
+            Loading shops...
 
         </div>
 
@@ -1609,13 +1537,13 @@ body{
 
 
         <div class="state-title">
-            No nearby shops found
+            No shops found
         </div>
 
 
         <div class="state-text">
 
-            There are no registered nearby shops
+            There are no registered shops
             in this category yet.
 
         </div>
@@ -1733,12 +1661,6 @@ const shopSearch =
     );
 
 
-const useLocationButton =
-    document.getElementById(
-        "useLocationButton"
-    );
-
-
 const shopGrid =
     document.getElementById(
         "shopGrid"
@@ -1770,11 +1692,6 @@ const errorText =
 let selectedCategory = "";
 
 let allShops = [];
-
-let userLatitude = null;
-
-let userLongitude = null;
-
 
 /* =====================================================
    GET CATEGORY FROM URL
@@ -1910,145 +1827,6 @@ function updateCategoryHeader(){
 
 
 /* =====================================================
-   DISTANCE CALCULATION
-===================================================== */
-
-function calculateDistance(
-    lat1,
-    lon1,
-    lat2,
-    lon2
-){
-
-    const earthRadiusKm = 6371;
-
-    const dLat =
-        (lat2 - lat1) * Math.PI / 180;
-
-    const dLon =
-        (lon2 - lon1) * Math.PI / 180;
-
-    const a =
-        Math.sin(dLat / 2) *
-        Math.sin(dLat / 2) +
-
-        Math.cos(lat1 * Math.PI / 180) *
-        Math.cos(lat2 * Math.PI / 180) *
-
-        Math.sin(dLon / 2) *
-        Math.sin(dLon / 2);
-
-    const c =
-        2 * Math.atan2(
-            Math.sqrt(a),
-            Math.sqrt(1 - a)
-        );
-
-    return earthRadiusKm * c;
-
-}
-
-
-function formatDistance(distance){
-
-    if(!Number.isFinite(distance)){
-
-        return "Distance unavailable";
-
-    }
-
-    if(distance < 1){
-
-        return Math.round(distance * 1000) +
-            " m away";
-
-    }
-
-    return distance.toFixed(1) +
-        " km away";
-
-}
-
-
-function addUserDistance(shop){
-
-    const latitude =
-        Number(shop.latitude);
-
-    const longitude =
-        Number(shop.longitude);
-
-    if(
-        Number.isFinite(latitude) &&
-        Number.isFinite(longitude) &&
-        Number.isFinite(userLatitude) &&
-        Number.isFinite(userLongitude)
-    ){
-
-        return {
-
-            ...shop,
-
-            distance:
-                calculateDistance(
-                    userLatitude,
-                    userLongitude,
-                    latitude,
-                    longitude
-                )
-
-        };
-
-    }
-
-    return {
-
-        ...shop,
-
-        distance:null
-
-    };
-
-}
-
-
-function sortByDistance(shops){
-
-    return [...shops].sort(
-        function(a,b){
-
-            const distanceA =
-                Number.isFinite(a.distance)
-                    ? a.distance
-                    : Number.POSITIVE_INFINITY;
-
-            const distanceB =
-                Number.isFinite(b.distance)
-                    ? b.distance
-                    : Number.POSITIVE_INFINITY;
-
-            if(distanceA !== distanceB){
-
-                return distanceA -
-                    distanceB;
-
-            }
-
-            return String(
-                a.shop_name || ""
-            ).localeCompare(
-                String(
-                    b.shop_name || ""
-                )
-            );
-
-        }
-    );
-
-}
-
-
-/* =====================================================
    LOAD REGISTERED NEARBY SHOPS
 ===================================================== */
 
@@ -2058,7 +1836,7 @@ async function loadShops(){
 
         <div class="loading-box">
 
-            Loading nearby shops...
+            Loading shops...
 
         </div>
 
@@ -2120,8 +1898,6 @@ async function loadShops(){
                 pincode,
                 description,
                 shop_image,
-                latitude,
-                longitude,
                 listing_type,
                 live_qr_enabled,
                 live_qr_token,
@@ -2167,23 +1943,7 @@ async function loadShops(){
         }
 
 
-        allShops =
-            (data || []).map(
-                addUserDistance
-            );
-
-
-        if(
-            Number.isFinite(userLatitude) &&
-            Number.isFinite(userLongitude)
-        ){
-
-            allShops =
-                sortByDistance(
-                    allShops
-                );
-
-        }
+        allShops = data || [];
 
 
         updateShopCount(
@@ -2378,19 +2138,6 @@ function buildShopCard(shop){
         );
 
 
-    const distanceText =
-        escapeHtml(
-            formatDistance(
-                shop.distance
-            )
-        );
-
-
-    const hasDistance =
-        Number.isFinite(
-            shop.distance
-        );
-
 
     /* =================================================
        SHOP IMAGE
@@ -2549,28 +2296,6 @@ function buildShopCard(shop){
                     </span>
 
                 </div>
-
-
-                ${hasDistance ? `
-
-                    <div
-                        class="shop-location"
-                        style="margin-top:5px;"
-                    >
-
-                        <span>
-                            📏
-                        </span>
-
-                        <span>
-                            ${distanceText}
-                        </span>
-
-                    </div>
-
-                ` : ""}
-
-
             </div>
 
 
@@ -2589,241 +2314,45 @@ function buildShopCard(shop){
 
 
 /* =====================================================
-   SEARCH SHOPS
+   SEARCH SHOPS BY PINCODE ONLY
 ===================================================== */
 
 function searchShops(searchText){
 
-    const normalizedText =
-        searchText
-            .trim()
-            .toLowerCase();
+    const pincode =
+        String(searchText || "").replace(/\D/g, "").slice(0, 6);
 
+    if(!pincode){
 
-    if(!normalizedText){
-
-        renderShops(
-            allShops
-        );
-
-
-        updateShopCount(
-            allShops.length
-        );
-
-
+        renderShops(allShops);
+        updateShopCount(allShops.length);
         return;
 
     }
-
 
     const filteredShops =
-        allShops.filter(
-            function(shop){
+        allShops.filter(function(shop){
 
-                const searchableText = [
+            const shopPincode =
+                String(
+                    shop.pincode ||
+                    (shop.nearby_shops && shop.nearby_shops[0]
+                        ? shop.nearby_shops[0].pincode
+                        : "") ||
+                    ""
+                ).replace(/\D/g, "");
 
-                    shop.shop_name,
+            return shopPincode === pincode;
 
-                    shop.category,
+        });
 
-                    shop.owner_name,
+    renderShops(filteredShops);
 
-                    shop.area,
-
-                    shop.city,
-
-                    shop.pincode
-
-                ]
-
-                .filter(Boolean)
-
-                .join(" ")
-
-                .toLowerCase();
-
-
-                return searchableText.includes(
-                    normalizedText
-                );
-
-            }
-        );
-
-
-    renderShops(
-        filteredShops
-    );
-
-
-    if(filteredShops.length === 1){
-
-        shopCount.innerHTML =
-            "<strong>1</strong> shop found";
-
-    }
-    else{
-
-        shopCount.innerHTML =
-            "<strong>" +
-            filteredShops.length +
-            "</strong> shops found";
-
-    }
+    shopCount.innerHTML =
+        "<strong>" + filteredShops.length +
+        "</strong> shops found";
 
 }
-
-
-/* =====================================================
-   USE MY LOCATION
-===================================================== */
-
-function useMyLocation(){
-
-    if(!navigator.geolocation){
-
-        alert(
-            "Location is not supported by this browser."
-        );
-
-        return;
-
-    }
-
-
-    useLocationButton.disabled = true;
-
-    useLocationButton.textContent =
-        "📍 Getting Location...";
-
-
-    navigator.geolocation.getCurrentPosition(
-
-        function(position){
-
-            userLatitude =
-                Number(
-                    position.coords.latitude
-                );
-
-            userLongitude =
-                Number(
-                    position.coords.longitude
-                );
-
-
-            allShops =
-                allShops.map(
-                    addUserDistance
-                );
-
-
-            allShops =
-                sortByDistance(
-                    allShops
-                );
-
-
-            useLocationButton.disabled =
-                false;
-
-            useLocationButton.textContent =
-                "📍 Location Active";
-
-            useLocationButton.classList.add(
-                "location-active"
-            );
-
-
-            const currentSearch =
-                shopSearch.value;
-
-
-            if(currentSearch.trim()){
-
-                searchShops(
-                    currentSearch
-                );
-
-            }
-            else{
-
-                renderShops(
-                    allShops
-                );
-
-                updateShopCount(
-                    allShops.length
-                );
-
-            }
-
-        },
-
-
-        function(error){
-
-            console.error(
-                "Geolocation Error:",
-                error
-            );
-
-
-            useLocationButton.disabled =
-                false;
-
-            useLocationButton.textContent =
-                "📍 Use My Location";
-
-            useLocationButton.classList.remove(
-                "location-active"
-            );
-
-
-            let message =
-                "Unable to get your location.";
-
-            if(error.code === 1){
-
-                message =
-                    "Location permission was denied. Please allow location access and try again.";
-
-            }
-            else if(error.code === 2){
-
-                message =
-                    "Your location could not be determined. Please try again.";
-
-            }
-            else if(error.code === 3){
-
-                message =
-                    "Location request timed out. Please try again.";
-
-            }
-
-
-            alert(message);
-
-        },
-
-
-        {
-            enableHighAccuracy:true,
-            timeout:10000,
-            maximumAge:300000
-        }
-
-    );
-
-}
-
-
-useLocationButton.addEventListener(
-    "click",
-    useMyLocation
-);
 
 
 /* =====================================================
@@ -2932,4 +2461,3 @@ initialize();
 </body>
 
 </html>
-

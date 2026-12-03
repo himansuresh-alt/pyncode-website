@@ -99,48 +99,6 @@ a{color:inherit;text-decoration:none}
   font-size:12px;
   cursor:pointer
 }
-.loc-card{
-  margin-top:8px;
-  padding:8px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:13px
-}
-.loc-title{font-size:12px;font-weight:800}
-
-.loc-status{
-  margin-top:2px;
-  font-size:11px;
-  color:#aab2c8;
-  line-height:1.35
-}
-
-.loc-btn{
-  flex-shrink:0;
-  height:34px;
-  padding:0 11px;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:0;
-  border-radius:9px;
-  background:#fff;
-  color:var(--ink);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer
-}
-.loc-btn.active{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.loc-btn:disabled{opacity:.6;cursor:wait}
-.radius{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.radius[hidden]{display:none}
-.radius-label{font-size:12px;font-weight:700;color:#aab2c8}
-.radius-button{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
-.radius-button.active{background:#fff;color:var(--ink);border-color:#fff}
 
 /* CATEGORIES */
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px}
@@ -232,13 +190,6 @@ a{color:inherit;text-decoration:none}
   left: 5px;
   background: #fff;
   color: var(--ok);
-}
-
-.distance {
-  left: 5px;
-  bottom: 5px;
-  background: rgba(14,19,34,.8);
-  color: #fff;
 }
 
 .shop-body {
@@ -386,8 +337,6 @@ span.act {
 .btn-dark,.btn-wa{height:36px;padding:0 10px;font-size:11px}
 .head-actions{gap:5px}
 .hide-s{display:none}
-.loc-card{flex-direction:column;align-items:stretch}
-.loc-btn{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
@@ -396,11 +345,11 @@ span.act {
 .bottom-nav-item[href="ads.html"] {
     display: none !important;
 }
-  
+
 </style>
 </head>
 
-  <body>
+<body>
 
 <header class="header">
   <div class="logo" onclick="window.location.href='index.html'" aria-label="Pyncode.in Home">
@@ -423,21 +372,6 @@ span.act {
       <button type="button" id="searchButton" class="search-btn">Search</button>
     </div>
 
-    <div class="loc-card">
-      <div>
-        <div class="loc-title" id="locTitle">Showing all registered shops</div>
-        <div class="loc-status" id="locationStatus">Turn on location to see only the shops in your area.</div>
-      </div>
-      <button type="button" id="useLocationButton" class="loc-btn">Use my location</button>
-    </div>
-
-    <div class="radius" id="radiusSection" hidden>
-      <span class="radius-label">Within</span>
-      <button type="button" class="radius-button" data-radius="2">2 km</button>
-      <button type="button" class="radius-button active" data-radius="5">5 km</button>
-      <button type="button" class="radius-button" data-radius="10">10 km</button>
-      <button type="button" class="radius-button" data-radius="25">25 km</button>
-    </div>
   </div>
 </section>
 
@@ -500,26 +434,20 @@ span.act {
   </form>
 </div>
 
-    <script>
+<script>
 
-const categories=["Home Appliances","Mobile Showrooms","EV Bike Showrooms","Bike Showrooms","Car Showrooms","Furnitures","Battery Shops","Men's Clothing","Women's Clothing","New Born Babies Shops","Toys Showrooms","Utensils & Cookware","Mattress & Bedding","Ethnic Wear Showroom","Ayurvedic & Herbals","Nutrition & Supplements","Electrics & Electronics","Hardware","Paint Shops","Cleaning Products","Pharmacy/Medicals","Fitness Equipments","Building Materials","Books & Stationary","Garden & Plants","Gift Shops","Pooja & Religious Shops","Opticals & Sunglasses","Jewellery Showrooms","Footwares","Modular Kitchen","Flooring & Tiles","Printers & Scanners","Home Theatre & Audio","Computers & Laptops","CCTV & Security","Mobile Accessories","Car Detailing Showrooms","Tyre Shops","Bike Service Shops","Car Service Shops","Home Appliances Service","Cycle Showrooms","Hospitals","Interior Designers","Doors & Windows Shops","Salon & Spa","Photography Studios","Bakery & Cake Shops","Pet Shops & Vet","Solar Panel Shops","Coaching & Tuition Centers","Hotels & Resorts","Wedding Halls / Kalyana Mandapam","Musical Instruments","Gaming Zones","Seeds & Fertilizer Shops","Insurance Offices","Loan & Finance Companies","Play Schools & Kindergarten","Freelancers","Franchise Outlets","Real Estate","Used Car & Bikes Dealers","Men's/Women's Accessories","Sandhai / Market Place","Travel & Tour Services","Wedding & Events Services","Digital Marketing Agencies","Manpower / Staffing Services","Construction & Contractors","Online Business","Courier Services","Manufacturer & Suppliers"];
+  const categories=["Home Appliances","Mobile Showrooms","EV Bike Showrooms","Bike Showrooms","Car Showrooms","Furnitures","Battery Shops","Men's Clothing","Women's Clothing","New Born Babies Shops","Toys Showrooms","Utensils & Cookware","Mattress & Bedding","Ethnic Wear Showroom","Ayurvedic & Herbals","Nutrition & Supplements","Electrics & Electronics","Hardware","Paint Shops","Cleaning Products","Pharmacy/Medicals","Fitness Equipments","Building Materials","Books & Stationary","Garden & Plants","Gift Shops","Pooja & Religious Shops","Opticals & Sunglasses","Jewellery Showrooms","Footwares","Modular Kitchen","Flooring & Tiles","Printers & Scanners","Home Theatre & Audio","Computers & Laptops","CCTV & Security","Mobile Accessories","Car Detailing Showrooms","Tyre Shops","Bike Service Shops","Car Service Shops","Home Appliances Service","Cycle Showrooms","Hospitals","Interior Designers","Doors & Windows Shops","Salon & Spa","Photography Studios","Bakery & Cake Shops","Pet Shops & Vet","Solar Panel Shops","Coaching & Tuition Centers","Hotels & Resorts","Wedding Halls / Kalyana Mandapam","Musical Instruments","Gaming Zones","Seeds & Fertilizer Shops","Insurance Offices","Loan & Finance Companies","Play Schools & Kindergarten","Freelancers","Franchise Outlets","Real Estate","Used Car & Bikes Dealers","Men's/Women's Accessories","Sandhai / Market Place","Travel & Tour Services","Wedding & Events Services","Digital Marketing Agencies","Manpower / Staffing Services","Construction & Contractors","Online Business","Courier Services","Manufacturer & Suppliers"];
 
 const SUPABASE_URL="https://mtuspuehsxsjoaxoenen.supabase.co";
 const SUPABASE_KEY="sb_publishable_JpopjwDVjFvsDjXeG_56NQ_k3nA2mU6";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
-const LOC_KEY="pyncode_user_location";
 const OWNER_WA="919092035926";
 
 let allShops=[];
 let selectedCategory="";
 let selectedPincode="";
-let userLatitude=null;
-let userLongitude=null;
-let userArea="";
-let userPincode="";
-let selectedRadiusKm=5;
 
 /* ICONS */
 const WA_PATH='<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>';
@@ -554,137 +482,6 @@ if(v==null)return "";
 let p=String(v).replace(/\D/g,"");
 if(p.startsWith("91")&&p.length===12)p=p.slice(2);
 return p.length===10?p:"";
-}
-
-function hasValidCoordinates(lat,lng){
-if(lat==null||lng==null||lat===""||lng==="")return false;
-lat=Number(lat);lng=Number(lng);
-return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&!(lat===0&&lng===0);
-}
-
-function calculateDistance(lat1,lon1,lat2,lon2){
-const r=Math.PI/180;
-const dLat=(lat2-lat1)*r,dLon=(lon2-lon1)*r;
-const a=Math.sin(dLat/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
-return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-
-function formatDistance(d){
-if(!Number.isFinite(d))return "";
-return d<1?Math.round(d*1000)+" m away":d.toFixed(1)+" km away";
-}
-
-function buildDirectionsUrl(lat,lng){
-if(!hasValidCoordinates(lat,lng))return "";
-return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(Number(lat)+","+Number(lng));
-}
-
-/* LOCATION STATE */
-function locOn(){
-return hasValidCoordinates(userLatitude,userLongitude);
-}
-
-function saveLocation(){
-try{localStorage.setItem(LOC_KEY,JSON.stringify({lat:userLatitude,lng:userLongitude,area:userArea,pin:userPincode,at:Date.now()}));}catch(e){}
-}
-
-function restoreSavedLocation(){
-try{
-const s=JSON.parse(localStorage.getItem(LOC_KEY)||"null");
-if(s&&hasValidCoordinates(s.lat,s.lng)&&Date.now()-s.at<6*3600*1000){
-userLatitude=Number(s.lat);
-userLongitude=Number(s.lng);
-userArea=s.area||"";
-userPincode=s.pin||"";
-if(!userArea)lookupArea();
-}
-}catch(e){}
-}
-
-function setLocationStatus(msg,type){
-const el=$("locationStatus");
-el.textContent=msg;
-el.dataset.type=type||"";
-}
-
-function updateLocationUI(){
-const on=locOn(),btn=$("useLocationButton");
-$("locTitle").textContent=on?"Near "+(userArea||"your location"):"Showing all registered shops";
-btn.className="loc-btn"+(on?" active":"");
-btn.innerHTML=icon(on?"close":"target")+(on?"Show all shops":"Use my location");
-$("radiusSection").hidden=!on;
-if(on){
-setLocationStatus(selectedPincode?"Pincode search is on, so the radius is paused.":"Shops within "+selectedRadiusKm+" km of you, nearest first.");
-}else{
-setLocationStatus("Turn on location to see only the shops in your area.");
-}
-document.querySelectorAll(".radius-button").forEach(b=>b.classList.toggle("active",Number(b.dataset.radius)===selectedRadiusKm));
-}
-
-async function lookupArea(){
-try{
-const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=16&lat="+userLatitude+"&lon="+userLongitude);
-const a=(await r.json()).address||{};
-userArea=a.suburb||a.neighbourhood||a.city_district||a.village||a.town||a.city||"";
-userPincode=String(a.postcode||"").replace(/\D/g,"").slice(0,6);
-}catch(e){}
-if(!locOn())return;
-saveLocation();
-updateLocationUI();
-renderShops();
-}
-
-function requestUserLocation(){
-if(!navigator.geolocation){
-setLocationStatus("This browser can't detect location. Search by pincode instead.","error");
-return;
-}
-const btn=$("useLocationButton");
-btn.disabled=true;
-btn.innerHTML=icon("target")+"Detecting...";
-setLocationStatus("Allow location access when your browser asks.");
-navigator.geolocation.getCurrentPosition(
-function(p){
-userLatitude=Number(p.coords.latitude);
-userLongitude=Number(p.coords.longitude);
-userArea="";userPincode="";
-btn.disabled=false;
-saveLocation();
-updateLocationUI();
-renderShops();
-lookupArea();
-},
-function(e){
-btn.disabled=false;
-updateLocationUI();
-setLocationStatus(
-e.code===1?"Location is blocked. Allow it in browser settings, or search by pincode.":
-e.code===3?"Location timed out. Try again.":
-"Location isn't available right now. Try again.","error");
-},
-{enableHighAccuracy:true,timeout:15000,maximumAge:300000}
-);
-}
-
-function clearLocation(){
-userLatitude=null;userLongitude=null;userArea="";userPincode="";
-try{localStorage.removeItem(LOC_KEY);}catch(e){}
-updateLocationUI();
-renderShops();
-}
-
-function toggleLocation(){
-if(locOn())clearLocation();else requestUserLocation();
-}
-
-function setupRadiusFilter(){
-document.querySelectorAll(".radius-button").forEach(function(b){
-b.addEventListener("click",function(){
-selectedRadiusKm=Number(this.dataset.radius);
-updateLocationUI();
-renderShops();
-});
-});
 }
 
 /* CATEGORIES */
@@ -752,7 +549,6 @@ input.focus();
 return;
 }
 selectedPincode=v;
-updateLocationUI();
 renderShops();
 }
 
@@ -761,7 +557,6 @@ selectedCategory="";
 selectedPincode="";
 $("pincodeInput").value="";
 updateActiveCategory();
-updateLocationUI();
 renderShops();
 }
 
@@ -824,7 +619,6 @@ function buildShopCard(s){
   const img=escapeHtml(s.image||"/icon-512.png");
   const phone=cleanPhoneNumber(s.phone);
   const wa=cleanPhoneNumber(s.whatsapp||s.phone);
-  const dist=formatDistance(s.distance);
 
   const callBtn=phone
     ?'<a href="tel:+91'+phone+'" class="act">'+icon("phone")+'Call</a>'
@@ -842,7 +636,6 @@ function buildShopCard(s){
     '<div class="shop-image-wrap">'+
       '<img class="shop-image" src="'+img+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;this.src=\'/icon-512.png\'">'+
       '<span class="badge verified">'+icon("check")+'Verified</span>'+
-      (dist?'<span class="badge distance">'+icon("pin")+escapeHtml(dist)+'</span>':"")+
     '</div>'+
     '<div class="shop-body">'+
       '<div class="shop-name" title="'+name+'">'+name+'</div>'+
@@ -854,46 +647,27 @@ function buildShopCard(s){
   '</article>';
 }
 
-
 function emptyHtml(ic,title,text,label,fn){
 return '<div class="shop-empty">'+icon(ic)+'<div class="shop-empty-title">'+title+'</div><div class="shop-empty-text">'+text+'</div>'+
 (label?'<button type="button" class="empty-btn" onclick="'+fn+'">'+label+'</button>':"")+'</div>';
 }
 
-/* RENDER */
+/* RENDER: ALL SHOPS BY DEFAULT, PINCODE FILTER WHEN SEARCHED */
 function renderShops(){
 const grid=$("shopGrid");
-const active=locOn();
-const radiusMode=active&&!selectedPincode;
 
-let list=allShops.filter(function(s){
-const catOk=!selectedCategory||String(s.category).toLowerCase()===selectedCategory.toLowerCase();
-const pinOk=!selectedPincode||String(s.pincode).trim()===selectedPincode;
+const list=allShops.filter(function(s){
+const catOk=!selectedCategory||String(s.category||"").toLowerCase()===selectedCategory.toLowerCase();
+const pinOk=!selectedPincode||String(s.pincode||"").replace(/\D/g,"")===selectedPincode;
 return catOk&&pinOk;
-}).map(function(s){
-return Object.assign({},s,{distance:active&&hasValidCoordinates(s.latitude,s.longitude)?calculateDistance(userLatitude,userLongitude,s.latitude,s.longitude):null});
 });
 
-if(radiusMode){
-list=list.filter(function(s){
-if(s.distance!==null)return s.distance<=selectedRadiusKm;
-return userPincode&&String(s.pincode).trim()===userPincode;
-});
-}
-
-if(active){
-list.sort((a,b)=>(a.distance??1e9)-(b.distance??1e9));
-}
-
-$("shopListTitle").textContent=selectedCategory||(active?"Shops near you":"All shops");
+$("shopListTitle").textContent=selectedCategory||(selectedPincode?"Shops in "+selectedPincode:"All shops");
 $("shopListCount").textContent=list.length+(list.length===1?" Shop":" Shops")+
-(radiusMode?" within "+selectedRadiusKm+" km":"")+
 (selectedPincode?" in "+selectedPincode:"");
 
 if(!list.length){
-grid.innerHTML=radiusMode
-?emptyHtml("search","No shops within "+selectedRadiusKm+" km","No registered shops in this area yet. Try a bigger radius or view every shop.","Show all shops","clearLocation()")
-:emptyHtml("search","No shops found","Nothing matches these filters.","Clear filters","resetFilters()");
+grid.innerHTML=emptyHtml("search","No shops found","Nothing matches these filters.","Clear filters","resetFilters()");
 return;
 }
 
@@ -908,7 +682,6 @@ const result=await supabaseClient.from("shops").select("*").eq("listing_type","s
 if(result.error)throw result.error;
 
 allShops=(result.data||[]).filter(s=>s.listing_type==="shop").map(function(s){
-const ok=hasValidCoordinates(s.latitude,s.longitude);
 return{
 id:s.id,
 name:s.shop_name||"Unnamed Business",
@@ -920,8 +693,6 @@ image:s.shop_image||"",
 phone:s.mobile||s.owner_mobile||"",
 whatsapp:s.whatsapp||"",
 rating:s.rating||"",
-latitude:ok?Number(s.latitude):null,
-longitude:ok?Number(s.longitude):null
 };
 });
 
@@ -955,10 +726,6 @@ const pin=$("pincodeInput");
 pin.addEventListener("keydown",function(e){if(e.key==="Enter")searchByPincode();});
 pin.addEventListener("input",function(e){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);});
 
-$("useLocationButton").onclick=toggleLocation;
-setupRadiusFilter();
-restoreSavedLocation();
-updateLocationUI();
 setupBottomNavigation();
 loadShopsFromSupabase();
 }

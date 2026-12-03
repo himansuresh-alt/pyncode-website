@@ -4,359 +4,680 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#0e1322">
-<meta name="description" content="Find registered local service providers near you on Pyncode.in.">
+<meta name="description" content="Find registered local service providers on Pyncode.in.">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>Services Near You | Pyncode.in</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--ink:#0e1322;--bg:#f2f4f9;--line:#e3e7ef;--mut:#6a7388;--b1:#ff7a1a;--b2:#ff3d6e;--ok:#12a150;--wa:#1faa59}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#0e1322;
+--bg:#f2f4f9;
+--line:#e3e7ef;
+--mut:#6a7388;
+--b1:#ff7a1a;
+--b2:#ff3d6e;
+--ok:#12a150;
+--wa:#1faa59;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:104px}
+
+body{
+font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+min-height:100vh;
+padding-bottom:104px;
+}
+
 button,input,select,textarea{font:inherit}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--b2);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.ic{width:16px;height:16px;flex-shrink:0}
+
+:focus-visible{
+outline:2px solid var(--b2);
+outline-offset:2px;
+}
+
+.wrap{
+max-width:1100px;
+margin:0 auto;
+padding:0 16px;
+}
+
+.ic{
+width:16px;
+height:16px;
+flex-shrink:0;
+}
+
 .wa-slot{display:inline-flex}
 
 /* HEADER */
 
 .header{
-  position:sticky;
-  top:0;
-  z-index:30;
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:0 12px;
-  background:
-    radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),
-    radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),
-    var(--ink);
-  color:#fff;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(255,255,255,.12);
+position:sticky;
+top:0;
+z-index:30;
+height:68px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:0 12px;
+background:
+radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),
+radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),
+var(--ink);
+color:#fff;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.12);
 }
 
 .header>*{min-width:0}
-.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.5px;cursor:pointer}
+
+.logo{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:20px;
+font-weight:800;
+letter-spacing:-.5px;
+cursor:pointer;
+}
+
 .logo>div:last-child{white-space:nowrap}
-.logo-mark{width:56px;height:38px;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--b1),var(--b2))}
-.logo-mark img{width:100%;height:140%;object-fit:contain}
+
+.logo-mark{
+width:56px;
+height:38px;
+border-radius:11px;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,var(--b1),var(--b2));
+}
+
+.logo-mark img{
+width:100%;
+height:140%;
+object-fit:contain;
+}
+
 .pyn{color:#ef603e}
-.head-actions{display:flex;gap:6px;flex-shrink:0}
-.btn-dark,.btn-wa{height:38px;padding:0 12px;border:0;border-radius:11px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;cursor:pointer}
+
+.head-actions{
+display:flex;
+gap:6px;
+flex-shrink:0;
+}
+
+.btn-dark,.btn-wa{
+height:38px;
+padding:0 12px;
+border:0;
+border-radius:11px;
+display:inline-flex;
+align-items:center;
+gap:6px;
+font-size:12px;
+font-weight:800;
+color:#fff;
+white-space:nowrap;
+cursor:pointer;
+}
+
 .btn-dark{background:var(--ink)}
 .btn-wa{background:var(--wa)}
 .btn-wa .ic{width:17px;height:17px}
 
 /* HERO */
+
 .hero{
-  background:radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),
-  radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),
-  var(--ink);
-  color:#fff;
-  padding:22px 0 16px;
-  border-radius:0 0 28px 28px
+background:
+radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),
+radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),
+var(--ink);
+color:#fff;
+padding:22px 0 16px;
+border-radius:0 0 28px 28px;
 }
-.hero h1{font-size:clamp(26px,5.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.1;max-width:600px}
-.hero p{margin-top:8px;color:#aab2c8;font-size:14px}
+
+.hero h1{
+font-size:clamp(26px,5.5vw,40px);
+font-weight:800;
+letter-spacing:-1px;
+line-height:1.1;
+max-width:600px;
+}
+
+.hero p{
+margin-top:8px;
+color:#aab2c8;
+font-size:14px;
+}
+
+/* PINCODE SEARCH */
+
 .search-box{
-  margin-top:12px;
-  display:flex;
-  gap:6px;
-  padding:3px;
-  background:#fff;
-  border-radius:12px;
-  box-shadow:0 10px 24px rgba(0,0,0,.22)
+margin-top:12px;
+display:flex;
+gap:6px;
+padding:3px;
+background:#fff;
+border-radius:12px;
+box-shadow:0 10px 24px rgba(0,0,0,.22);
 }
-.search-box .ic{width:20px;height:20px;align-self:center;margin-left:10px;color:var(--b2)}
-.pincode-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
-.pincode-input::placeholder{color:#9aa2b4;font-weight:500}
+
+.search-box .ic{
+width:20px;
+height:20px;
+align-self:center;
+margin-left:10px;
+color:var(--b2);
+}
+
+.pincode-input{
+flex:1;
+min-width:0;
+border:0;
+outline:0;
+background:transparent;
+color:var(--ink);
+font-size:15px;
+font-weight:600;
+}
+
+.pincode-input::placeholder{
+color:#9aa2b4;
+font-weight:500;
+}
+
 .search-btn{
-  height:36px;
-  padding:0 16px;
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(135deg,var(--b1),var(--b2));
-  color:#fff;
-  font-weight:800;
-  font-size:12px;
-  cursor:pointer
+height:36px;
+padding:0 16px;
+border:0;
+border-radius:9px;
+background:linear-gradient(135deg,var(--b1),var(--b2));
+color:#fff;
+font-weight:800;
+font-size:12px;
+cursor:pointer;
 }
-.loc-card{
-  margin-top:8px;
-  padding:8px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:13px
-}
-.loc-title{font-size:12px;font-weight:800}
-
-.loc-status{
-  margin-top:2px;
-  font-size:11px;
-  color:#aab2c8;
-  line-height:1.35
-}
-
-.loc-btn{
-  flex-shrink:0;
-  height:34px;
-  padding:0 11px;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:0;
-  border-radius:9px;
-  background:#fff;
-  color:var(--ink);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer
-}
-.loc-btn.active{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.loc-btn:disabled{opacity:.6;cursor:wait}
-.radius{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.radius[hidden]{display:none}
-.radius-label{font-size:12px;font-weight:700;color:#aab2c8}
-.radius-button{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
-.radius-button.active{background:#fff;color:var(--ink);border-color:#fff}
 
 /* CATEGORIES */
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px}
-.sec-title{font-size:15px;font-weight:800}
-.view-all{height:34px;padding:0 13px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;font-weight:800}
-.category-filter{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}
-.category-filter::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#4c556b;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* LIST */
+.sec-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:24px 0 10px;
+}
+
+.sec-title{
+font-size:15px;
+font-weight:800;
+}
+
+.view-all{
+height:34px;
+padding:0 13px;
+display:inline-flex;
+align-items:center;
+border:1px solid var(--line);
+border-radius:10px;
+background:#fff;
+font-size:12px;
+font-weight:800;
+}
+
+.category-filter{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:2px 16px 8px;
+margin:0 -16px;
+scrollbar-width:none;
+}
+
+.category-filter::-webkit-scrollbar{display:none}
+
+.chip{
+flex-shrink:0;
+height:38px;
+padding:0 15px;
+border:1px solid var(--line);
+border-radius:999px;
+background:#fff;
+color:#4c556b;
+font-size:12px;
+font-weight:700;
+white-space:nowrap;
+cursor:pointer;
+}
+
+.chip.active{
+background:var(--ink);
+border-color:var(--ink);
+color:#fff;
+}
+
+/* SERVICE LIST */
+
 .list-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:10px 0 14px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin:10px 0 14px;
 }
 
 .shop-list-count{
-  margin-top:0;
-  padding:6px 12px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  background:#fff;
-  color:var(--mut);
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-}
-.shop-grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:700px){.shop-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 0 34px}}
-@media(min-width:1000px){.shop-grid{grid-template-columns:repeat(3,1fr)}}
-
-/* COMPACT SERVICE CARD DESIGN */
-.shop-card {
-  display:flex;
-  flex-direction:row;
-  align-items:stretch;
-  gap:12px;
-  padding:10px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:17px;
-  box-shadow:0 3px 12px rgba(14,19,34,.06);
-  overflow:hidden;
+margin-top:0;
+padding:6px 12px;
+border:1px solid var(--line);
+border-radius:30px;
+background:#fff;
+color:var(--mut);
+font-size:11px;
+font-weight:800;
+white-space:nowrap;
 }
 
-.shop-image-wrap {
-  position:relative;
-  flex:0 0 112px;
-  height:125px;
-  border-radius:12px;
-  overflow:hidden;
-  background:#e9edf4;
+.shop-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:16px;
 }
 
-.shop-image-wrap::after { display:none; }
-
-.shop-image {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+@media(min-width:700px){
+.shop-grid{grid-template-columns:repeat(2,1fr)}
+.hero{padding:48px 0 34px}
 }
 
-.badge {
-  position:absolute;
-  z-index:1;
-  display:inline-flex;
-  align-items:center;
-  gap:3px;
-  padding:4px 6px;
-  border-radius:20px;
-  font-size:9px;
-  font-weight:800;
+@media(min-width:1000px){
+.shop-grid{grid-template-columns:repeat(3,1fr)}
 }
 
-.verified {
-  top:5px;
-  left:5px;
-  background:#fff;
-  color:var(--ok);
+/* SERVICE CARD */
+
+.shop-card{
+display:flex;
+flex-direction:row;
+align-items:stretch;
+gap:12px;
+padding:10px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:17px;
+box-shadow:0 3px 12px rgba(14,19,34,.06);
+overflow:hidden;
 }
 
-.distance {
-  left:5px;
-  bottom:5px;
-  background:rgba(14,19,34,.8);
-  color:#fff;
+.shop-image-wrap{
+position:relative;
+flex:0 0 112px;
+height:125px;
+border-radius:12px;
+overflow:hidden;
+background:#e9edf4;
 }
 
-.shop-body {
-  min-width:0;
-  flex:1;
-  padding:3px 0;
-  display:flex;
-  flex-direction:column;
+.shop-image{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
 }
 
-.shop-name {
-  font-size:15px;
-  font-weight:800;
-  line-height:1.35;
-  white-space:normal;
-  overflow:hidden;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
+.badge{
+position:absolute;
+z-index:1;
+display:inline-flex;
+align-items:center;
+gap:3px;
+padding:4px 6px;
+border-radius:20px;
+font-size:9px;
+font-weight:800;
 }
 
-.shop-category {
-  align-self:flex-start;
-  margin-top:5px;
-  padding:4px 9px;
-  border-radius:20px;
-  background:#fff1ec;
-  color:#e0502c;
-  font-size:10px;
-  font-weight:800;
+.verified{
+top:5px;
+left:5px;
+background:#fff;
+color:var(--ok);
 }
 
-.shop-location {
-  display:flex;
-  align-items:flex-start;
-  gap:5px;
-  margin-top:6px;
-  color:var(--mut);
-  font-size:11px;
-  line-height:1.4;
+.shop-body{
+min-width:0;
+flex:1;
+padding:3px 0;
+display:flex;
+flex-direction:column;
 }
 
-.shop-rating {
-  margin-top:4px;
-  font-size:11px;
-  font-weight:800;
+.shop-name{
+font-size:15px;
+font-weight:800;
+line-height:1.35;
+white-space:normal;
+overflow:hidden;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
 }
 
-.shop-actions {
-  margin-top:auto;
-  padding-top:9px;
-  display:grid;
-  grid-template-columns:1fr 1.35fr 1fr;
-  gap:5px;
+.shop-category{
+align-self:flex-start;
+margin-top:5px;
+padding:4px 9px;
+border-radius:20px;
+background:#fff1ec;
+color:#e0502c;
+font-size:10px;
+font-weight:800;
 }
 
-.act {
-  height:34px;
-  min-width:0;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  border-radius:9px;
-  font-size:10px;
-  font-weight:800;
-  border:1px solid var(--line);
-  background:#f5f7fb;
-  color:var(--ink);
-  white-space:nowrap;
+.shop-location{
+display:flex;
+align-items:flex-start;
+gap:5px;
+margin-top:6px;
+color:var(--mut);
+font-size:11px;
+line-height:1.4;
 }
 
-.act.wa {
-  background:var(--wa);
-  border-color:var(--wa);
-  color:#fff;
+.shop-rating{
+margin-top:4px;
+font-size:11px;
+font-weight:800;
 }
 
-.act.offer {
-  background:#ff701b;
-  border-color:#ff701b;
-  color:#fff;
+.shop-actions{
+margin-top:auto;
+padding-top:9px;
+display:grid;
+grid-template-columns:1fr 1.35fr 1fr;
+gap:5px;
 }
 
-span.act { opacity:.45; }
-
-@media(max-width:380px) {
-  .shop-image-wrap {
-    flex-basis:88px;
-    height:115px;
-  }
-  .shop-card {
-    gap:8px;
-    padding:8px;
-  }
-  .shop-name { font-size:13px; }
-  .act {
-    font-size:9px;
-    height:32px;
-  }
+.act{
+height:34px;
+min-width:0;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:3px;
+border-radius:9px;
+font-size:10px;
+font-weight:800;
+border:1px solid var(--line);
+background:#f5f7fb;
+color:var(--ink);
+white-space:nowrap;
 }
 
-.skeleton{height:330px;border-radius:20px;background:linear-gradient(100deg,#e9edf4 30%,#f6f8fb 50%,#e9edf4 70%);background-size:200% 100%;animation:sk 1.2s linear infinite}
-@keyframes sk{to{background-position:-200% 0}}
-.shop-empty{grid-column:1/-1;padding:34px 20px;text-align:center;background:#fff;border:1px dashed #cfd5e1;border-radius:20px}
-.shop-empty .ic{width:30px;height:30px;color:var(--b2)}
-.shop-empty-title{margin-top:10px;font-size:16px;font-weight:800}
-.shop-empty-text{margin:6px auto 0;max-width:320px;color:var(--mut);font-size:13px;line-height:1.5}
-.empty-btn{margin-top:14px;height:40px;padding:0 18px;border:0;border-radius:11px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.act.wa{
+background:var(--wa);
+border-color:var(--wa);
+color:#fff;
+}
+
+.act.offer{
+background:#ff701b;
+border-color:#ff701b;
+color:#fff;
+}
+
+span.act{opacity:.45}
+
+@media(max-width:380px){
+.shop-image-wrap{
+flex-basis:88px;
+height:115px;
+}
+.shop-card{
+gap:8px;
+padding:8px;
+}
+.shop-name{font-size:13px}
+.act{
+font-size:9px;
+height:32px;
+}
+}
+
+/* LOADING AND EMPTY */
+
+.skeleton{
+height:330px;
+border-radius:20px;
+background:linear-gradient(100deg,#e9edf4 30%,#f6f8fb 50%,#e9edf4 70%);
+background-size:200% 100%;
+animation:sk 1.2s linear infinite;
+}
+
+@keyframes sk{
+to{background-position:-200% 0}
+}
+
+.shop-empty{
+grid-column:1/-1;
+padding:34px 20px;
+text-align:center;
+background:#fff;
+border:1px dashed #cfd5e1;
+border-radius:20px;
+}
+
+.shop-empty .ic{
+width:30px;
+height:30px;
+color:var(--b2);
+}
+
+.shop-empty-title{
+margin-top:10px;
+font-size:16px;
+font-weight:800;
+}
+
+.shop-empty-text{
+margin:6px auto 0;
+max-width:320px;
+color:var(--mut);
+font-size:13px;
+line-height:1.5;
+}
+
+.empty-btn{
+margin-top:14px;
+height:40px;
+padding:0 18px;
+border:0;
+border-radius:11px;
+background:var(--ink);
+color:#fff;
+font-size:12px;
+font-weight:800;
+cursor:pointer;
+}
 
 /* INTEREST FORM */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(14,19,34,.6);backdrop-filter:blur(4px)}
+
+.modal{
+position:fixed;
+inset:0;
+z-index:100;
+display:none;
+align-items:flex-end;
+justify-content:center;
+background:rgba(14,19,34,.6);
+backdrop-filter:blur(4px);
+}
+
 .modal.open{display:flex}
-.sheet{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px 26px}
-@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:24px}}
-.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.sheet h2{font-size:20px;font-weight:800;letter-spacing:-.4px}
-.sheet-sub{margin-top:4px;color:var(--mut);font-size:13px;line-height:1.45}
-.x-btn{width:36px;height:36px;flex-shrink:0;border:0;border-radius:50%;background:#f1f3f8;display:grid;place-items:center;cursor:pointer}
+
+.sheet{
+width:min(520px,100%);
+max-height:92vh;
+overflow:auto;
+background:#fff;
+border-radius:24px 24px 0 0;
+padding:20px 18px 26px;
+}
+
+@media(min-width:600px){
+.modal{align-items:center}
+.sheet{border-radius:24px}
+}
+
+.sheet-head{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:12px;
+}
+
+.sheet h2{
+font-size:20px;
+font-weight:800;
+letter-spacing:-.4px;
+}
+
+.sheet-sub{
+margin-top:4px;
+color:var(--mut);
+font-size:13px;
+line-height:1.45;
+}
+
+.x-btn{
+width:36px;
+height:36px;
+flex-shrink:0;
+border:0;
+border-radius:50%;
+background:#f1f3f8;
+display:grid;
+place-items:center;
+cursor:pointer;
+}
+
 .field{margin-top:12px}
-.field label{display:block;margin-bottom:5px;font-size:12px;font-weight:700}
-.field input,.field select,.field textarea{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#f8f9fc;color:var(--ink);font-size:14px;font-weight:600;outline:0}
-.field textarea{height:72px;padding:11px 13px;resize:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--b2);background:#fff}
-.form-err{min-height:16px;margin-top:10px;color:#d6244f;font-size:12px;font-weight:700}
-.send-btn{width:100%;height:50px;margin-top:6px;border:0;border-radius:14px;background:var(--wa);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+
+.field label{
+display:block;
+margin-bottom:5px;
+font-size:12px;
+font-weight:700;
+}
+
+.field input,.field select,.field textarea{
+width:100%;
+height:46px;
+padding:0 13px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#f8f9fc;
+color:var(--ink);
+font-size:14px;
+font-weight:600;
+outline:0;
+}
+
+.field textarea{
+height:72px;
+padding:11px 13px;
+resize:none;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:var(--b2);
+background:#fff;
+}
+
+.form-err{
+min-height:16px;
+margin-top:10px;
+color:#d6244f;
+font-size:12px;
+font-weight:700;
+}
+
+.send-btn{
+width:100%;
+height:50px;
+margin-top:6px;
+border:0;
+border-radius:14px;
+background:var(--wa);
+color:#fff;
+font-size:14px;
+font-weight:800;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+cursor:pointer;
+}
+
 .send-btn .ic{width:20px;height:20px}
 
 /* BOTTOM NAV */
-.bottom-nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));height:66px;display:flex;gap:4px;padding:6px;background:rgba(14,19,34,.96);border-radius:22px;z-index:50;box-shadow:0 12px 32px rgba(10,20,40,.3)}
-.bottom-nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:17px;color:#aab2c8;font-size:10px;font-weight:700}
+
+.bottom-nav{
+position:fixed;
+left:50%;
+bottom:10px;
+transform:translateX(-50%);
+width:min(560px,calc(100% - 20px));
+height:66px;
+display:flex;
+gap:4px;
+padding:6px;
+background:rgba(14,19,34,.96);
+border-radius:22px;
+z-index:50;
+box-shadow:0 12px 32px rgba(10,20,40,.3);
+}
+
+.bottom-nav-item{
+flex:1;
+min-width:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:3px;
+border-radius:17px;
+color:#aab2c8;
+font-size:10px;
+font-weight:700;
+}
+
 .bottom-nav-item .nav-icon{font-size:19px}
-.bottom-nav-item.active{background:#fff;color:var(--ink)}
+
+.bottom-nav-item.active{
+background:#fff;
+color:var(--ink);
+}
 
 @media(max-width:600px){
 .logo{font-size:15px;gap:5px}
@@ -364,26 +685,33 @@ span.act { opacity:.45; }
 .btn-dark,.btn-wa{height:36px;padding:0 10px;font-size:11px}
 .head-actions{gap:5px}
 .hide-s{display:none}
-.loc-card{flex-direction:column;align-items:stretch}
-.loc-btn{justify-content:center}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;scroll-behavior:auto!important}
+}
 
 /* Temporarily hide Feeds and Ads navigation */
+
 .bottom-nav-item[href="feeds.html"],
-.bottom-nav-item[href="ads.html"] {
-    display: none !important;
+.bottom-nav-item[href="ads.html"]{
+display:none!important;
 }
-  
 </style>
 </head>
+
 <body>
 
 <header class="header">
   <div class="logo" onclick="window.location.href='index.html'" aria-label="Pyncode.in Home">
-    <div class="logo-mark"><img src="/pyncode-logo.png" alt="Pyncode.in"></div>
-    <div><span class="pyn">Pyn</span><span>code</span><span class="pyn">.in</span></div>
+    <div class="logo-mark">
+      <img src="/pyncode-logo.png" alt="Pyncode.in">
+    </div>
+    <div>
+      <span class="pyn">Pyn</span><span>code</span><span class="pyn">.in</span>
+    </div>
   </div>
+
   <div class="head-actions">
     <a href="list-your-service.html" class="btn-dark">Add<span class="hide-s">&nbsp;Your</span>&nbsp;Service</a>
   </div>
@@ -394,25 +722,22 @@ span.act { opacity:.45; }
     <h1>Services. Simplified..</h1>
 
     <div class="search-box">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-      <input type="text" id="pincodeInput" class="pincode-input" placeholder="Search by pincode" inputmode="numeric" maxlength="6" aria-label="Pincode">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+
+      <input
+        type="text"
+        id="pincodeInput"
+        class="pincode-input"
+        placeholder="Search by pincode"
+        inputmode="numeric"
+        maxlength="6"
+        aria-label="Pincode"
+      >
+
       <button type="button" id="searchButton" class="search-btn">Search</button>
-    </div>
-
-    <div class="loc-card">
-      <div>
-        <div class="loc-title" id="locTitle">Showing all registered services</div>
-        <div class="loc-status" id="locationStatus">Turn on location to see only the providers in your area.</div>
-      </div>
-      <button type="button" id="useLocationButton" class="loc-btn">Use my location</button>
-    </div>
-
-    <div class="radius" id="radiusSection" hidden>
-      <span class="radius-label">Within</span>
-      <button type="button" class="radius-button" data-radius="2">2 km</button>
-      <button type="button" class="radius-button active" data-radius="5">5 km</button>
-      <button type="button" class="radius-button" data-radius="10">10 km</button>
-      <button type="button" class="radius-button" data-radius="25">25 km</button>
     </div>
   </div>
 </section>
@@ -423,6 +748,7 @@ span.act { opacity:.45; }
     <div class="sec-title">Browse service categories</div>
     <a href="services.html" class="view-all">View all</a>
   </div>
+
   <div class="category-filter" id="categoryFilter"></div>
 
   <div class="list-head">
@@ -439,64 +765,136 @@ span.act { opacity:.45; }
 </main>
 
 <nav class="bottom-nav" aria-label="Main navigation">
-  <a href="shops.html" class="bottom-nav-item"><span class="nav-icon">🏪</span><span>Shops</span></a>
-  <a href="services_matched.html" class="bottom-nav-item active"><span class="nav-icon">🛠️</span><span>Services</span></a>
-  <a href="nearby-shops.html" class="bottom-nav-item"><span class="nav-icon">📱</span><span>QR Stores</span></a>
-  <a href="feeds.html" class="bottom-nav-item"><span class="nav-icon">📰</span><span>Feeds</span></a>
-  <a href="ads.html" class="bottom-nav-item"><span class="nav-icon">📢</span><span>Ads</span></a>
+  <a href="shops.html" class="bottom-nav-item">
+    <span class="nav-icon">🏪</span><span>Shops</span>
+  </a>
+
+  <a href="services_matched.html" class="bottom-nav-item active">
+    <span class="nav-icon">🛠️</span><span>Services</span>
+  </a>
+
+  <a href="nearby-shops.html" class="bottom-nav-item">
+    <span class="nav-icon">📱</span><span>QR Stores</span>
+  </a>
+
+  <a href="feeds.html" class="bottom-nav-item">
+    <span class="nav-icon">📰</span><span>Feeds</span>
+  </a>
+
+  <a href="ads.html" class="bottom-nav-item">
+    <span class="nav-icon">📢</span><span>Ads</span>
+  </a>
 </nav>
 
 <div class="modal" id="leadModal" onclick="if(event.target===this)closeLeadForm()">
   <form class="sheet" id="leadForm" onsubmit="submitLeadForm(event)" novalidate>
+
     <div class="sheet-head">
       <div>
         <h2>List your service on Pyncode</h2>
         <div class="sheet-sub">Fill these details. We'll get them on WhatsApp and set up your listing.</div>
       </div>
+
       <button type="button" class="x-btn" onclick="closeLeadForm()" aria-label="Close">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
       </button>
     </div>
 
-    <div class="field"><label for="leadName">Your name</label>
-      <input id="leadName" type="text" autocomplete="name" placeholder="e.g. Suresh"></div>
-    <div class="field"><label for="leadShop">Service / business name</label>
-      <input id="leadShop" type="text" placeholder="e.g. Sri Murugan AC Service"></div>
-    <div class="field"><label for="leadMobile">Mobile number</label>
-      <input id="leadMobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 digit number"></div>
-    <div class="field"><label for="leadCategory">Service category</label>
-      <select id="leadCategory"></select></div>
-    <div class="field"><label for="leadArea">Area / pincode</label>
-      <input id="leadArea" type="text" placeholder="e.g. Pallavaram, 600043"></div>
-    <div class="field"><label for="leadNote">Services you offer (optional)</label>
-      <textarea id="leadNote" placeholder="e.g. AC repair, gas filling, installation..."></textarea></div>
+    <div class="field">
+      <label for="leadName">Your name</label>
+      <input id="leadName" type="text" autocomplete="name" placeholder="e.g. Suresh">
+    </div>
+
+    <div class="field">
+      <label for="leadShop">Service / business name</label>
+      <input id="leadShop" type="text" placeholder="e.g. Sri Murugan AC Service">
+    </div>
+
+    <div class="field">
+      <label for="leadMobile">Mobile number</label>
+      <input id="leadMobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 digit number">
+    </div>
+
+    <div class="field">
+      <label for="leadCategory">Service category</label>
+      <select id="leadCategory"></select>
+    </div>
+
+    <div class="field">
+      <label for="leadArea">Area / pincode</label>
+      <input id="leadArea" type="text" placeholder="e.g. Pallavaram, 600043">
+    </div>
+
+    <div class="field">
+      <label for="leadNote">Services you offer (optional)</label>
+      <textarea id="leadNote" placeholder="e.g. AC repair, gas filling, installation..."></textarea>
+    </div>
 
     <div class="form-err" id="leadErr"></div>
-    <button type="submit" class="send-btn"><span class="wa-slot"></span>Send on WhatsApp</button>
+
+    <button type="submit" class="send-btn">
+      <span class="wa-slot"></span>Send on WhatsApp
+    </button>
+
   </form>
 </div>
-<script>
 
-const categories=["AC Service & Repair","Plumbing Services","Electrician Services","Home Appliance Repair","RO / Water Purifier Service","Washing Machine Repair","Refrigerator Repair","TV Repair","Carpenter Services","Painting Services","Home Cleaning Services","Pest Control Services","Mobile Repair Services","Computer & Laptop Service","CCTV Installation & Service","Solar Panel Installation & Service","Car Service & Repair","Bike Service & Repair","Car Washing & Detailing","Tyre & Puncture Services","Interior Design Services","Aluminium & Glass Works","Door & Window Services","Civil & Construction Services","Packers & Movers","Event Decoration Services","Photography & Videography","Makeup & Beauty Services","Wedding Services","Legal & Documentation Services"];
+  <script>
+
+const categories=[
+"AC Service & Repair",
+"Plumbing Services",
+"Electrician Services",
+"Home Appliance Repair",
+"RO / Water Purifier Service",
+"Washing Machine Repair",
+"Refrigerator Repair",
+"TV Repair",
+"Carpenter Services",
+"Painting Services",
+"Home Cleaning Services",
+"Pest Control Services",
+"Mobile Repair Services",
+"Computer & Laptop Service",
+"CCTV Installation & Service",
+"Solar Panel Installation & Service",
+"Car Service & Repair",
+"Bike Service & Repair",
+"Car Washing & Detailing",
+"Tyre & Puncture Services",
+"Interior Design Services",
+"Aluminium & Glass Works",
+"Door & Window Services",
+"Civil & Construction Services",
+"Packers & Movers",
+"Event Decoration Services",
+"Photography & Videography",
+"Makeup & Beauty Services",
+"Wedding Services",
+"Legal & Documentation Services"
+];
 
 const SUPABASE_URL="https://mtuspuehsxsjoaxoenen.supabase.co";
+
 const SUPABASE_KEY="sb_publishable_JpopjwDVjFvsDjXeG_56NQ_k3nA2mU6";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
 const $=id=>document.getElementById(id);
-const LOC_KEY="pyncode_user_location";
+
 const OWNER_WA="919092035926";
 
 let allShops=[];
 let selectedCategory="";
 let selectedPincode="";
-let userLatitude=null;
-let userLongitude=null;
-let userArea="";
-let userPincode="";
-let selectedRadiusKm=5;
 
 /* ICONS */
+
 const WA_PATH='<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>';
 
 function waIcon(){
@@ -505,13 +903,17 @@ return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="tru
 
 const ICONS={
 pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+
 phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+
 nav:'<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
+
 gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8c-3 0-4-4-1.5-4S12 8 12 8zm0 0c3 0 4-4 1.5-4S12 8 12 8z"/>',
+
 check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-close:'<path d="M6 6l12 12M18 6L6 18"/>',
+
 search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+
 alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/>'
 };
 
@@ -520,229 +922,210 @@ return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 }
 
 /* HELPERS */
+
 function escapeHtml(v){
-return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+return String(v??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 }
 
 function cleanPhoneNumber(v){
 if(v==null)return "";
+
 let p=String(v).replace(/\D/g,"");
-if(p.startsWith("91")&&p.length===12)p=p.slice(2);
+
+if(p.startsWith("91")&&p.length===12){
+p=p.slice(2);
+}
+
 return p.length===10?p:"";
 }
 
-function hasValidCoordinates(lat,lng){
-if(lat==null||lng==null||lat===""||lng==="")return false;
-lat=Number(lat);lng=Number(lng);
-return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&!(lat===0&&lng===0);
-}
+/* CATEGORY FILTER */
 
-function calculateDistance(lat1,lon1,lat2,lon2){
-const r=Math.PI/180;
-const dLat=(lat2-lat1)*r,dLon=(lon2-lon1)*r;
-const a=Math.sin(dLat/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
-return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-
-function formatDistance(d){
-if(!Number.isFinite(d))return "";
-return d<1?Math.round(d*1000)+" m away":d.toFixed(1)+" km away";
-}
-
-function buildDirectionsUrl(lat,lng){
-if(!hasValidCoordinates(lat,lng))return "";
-return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(Number(lat)+","+Number(lng));
-}
-
-/* LOCATION STATE */
-function locOn(){
-return hasValidCoordinates(userLatitude,userLongitude);
-}
-
-function saveLocation(){
-try{localStorage.setItem(LOC_KEY,JSON.stringify({lat:userLatitude,lng:userLongitude,area:userArea,pin:userPincode,at:Date.now()}));}catch(e){}
-}
-
-function restoreSavedLocation(){
-try{
-const s=JSON.parse(localStorage.getItem(LOC_KEY)||"null");
-if(s&&hasValidCoordinates(s.lat,s.lng)&&Date.now()-s.at<6*3600*1000){
-userLatitude=Number(s.lat);
-userLongitude=Number(s.lng);
-userArea=s.area||"";
-userPincode=s.pin||"";
-if(!userArea)lookupArea();
-}
-}catch(e){}
-}
-
-function setLocationStatus(msg,type){
-const el=$("locationStatus");
-el.textContent=msg;
-el.dataset.type=type||"";
-}
-
-function updateLocationUI(){
-const on=locOn(),btn=$("useLocationButton");
-$("locTitle").textContent=on?"Near "+(userArea||"your location"):"Showing all registered services";
-btn.className="loc-btn"+(on?" active":"");
-btn.innerHTML=icon(on?"close":"target")+(on?"Show all services":"Use my location");
-$("radiusSection").hidden=!on;
-if(on){
-setLocationStatus(selectedPincode?"Pincode search is on, so the radius is paused.":"Providers within "+selectedRadiusKm+" km of you, nearest first.");
-}else{
-setLocationStatus("Turn on location to see only the providers in your area.");
-}
-document.querySelectorAll(".radius-button").forEach(b=>b.classList.toggle("active",Number(b.dataset.radius)===selectedRadiusKm));
-}
-
-async function lookupArea(){
-try{
-const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=16&lat="+userLatitude+"&lon="+userLongitude);
-const a=(await r.json()).address||{};
-userArea=a.suburb||a.neighbourhood||a.city_district||a.village||a.town||a.city||"";
-userPincode=String(a.postcode||"").replace(/\D/g,"").slice(0,6);
-}catch(e){}
-if(!locOn())return;
-saveLocation();
-updateLocationUI();
-renderShops();
-}
-
-function requestUserLocation(){
-if(!navigator.geolocation){
-setLocationStatus("This browser can't detect location. Search by pincode instead.","error");
-return;
-}
-const btn=$("useLocationButton");
-btn.disabled=true;
-btn.innerHTML=icon("target")+"Detecting...";
-setLocationStatus("Allow location access when your browser asks.");
-navigator.geolocation.getCurrentPosition(
-function(p){
-userLatitude=Number(p.coords.latitude);
-userLongitude=Number(p.coords.longitude);
-userArea="";userPincode="";
-btn.disabled=false;
-saveLocation();
-updateLocationUI();
-renderShops();
-lookupArea();
-},
-function(e){
-btn.disabled=false;
-updateLocationUI();
-setLocationStatus(
-e.code===1?"Location is blocked. Allow it in browser settings, or search by pincode.":
-e.code===3?"Location timed out. Try again.":
-"Location isn't available right now. Try again.","error");
-},
-{enableHighAccuracy:true,timeout:15000,maximumAge:300000}
-);
-}
-
-function clearLocation(){
-userLatitude=null;userLongitude=null;userArea="";userPincode="";
-try{localStorage.removeItem(LOC_KEY);}catch(e){}
-updateLocationUI();
-renderShops();
-}
-
-function toggleLocation(){
-if(locOn())clearLocation();else requestUserLocation();
-}
-
-function setupRadiusFilter(){
-document.querySelectorAll(".radius-button").forEach(function(b){
-b.addEventListener("click",function(){
-selectedRadiusKm=Number(this.dataset.radius);
-updateLocationUI();
-renderShops();
-});
-});
-}
-  /* CATEGORIES */
 function loadCategoryFilter(){
+
 const box=$("categoryFilter");
+
 box.innerHTML="";
+
 [""].concat(categories).forEach(function(c){
+
 const b=document.createElement("button");
+
 b.type="button";
 b.className="chip";
 b.dataset.category=c;
 b.textContent=c||"All";
-b.onclick=function(){selectedCategory=c;updateActiveCategory();renderShops();};
+
+b.onclick=function(){
+
+selectedCategory=c;
+
+updateActiveCategory();
+
+renderShops();
+
+};
+
 box.appendChild(b);
+
 });
+
 }
 
 function updateActiveCategory(){
-document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.category===selectedCategory));
+
+document.querySelectorAll(".chip").forEach(function(b){
+
+b.classList.toggle(
+"active",
+b.dataset.category===selectedCategory
+);
+
+});
+
 }
 
 function loadCategoryFromURL(){
+
 const c=new URLSearchParams(window.location.search).get("category");
+
 if(!c)return;
+
 const d=decodeURIComponent(c).trim();
-const m=categories.find(i=>i.toLowerCase()===d.toLowerCase());
+
+const m=categories.find(function(i){
+
+return i.toLowerCase()===d.toLowerCase();
+
+});
+
 selectedCategory=m||d;
+
 }
 
-/* PINCODE */
+/* PINCODE SEARCH */
+
 function searchByPincode(){
+
 const input=$("pincodeInput");
+
 const v=input.value.trim();
+
 if(v&&!/^\d{6}$/.test(v)){
+
 alert("Please enter a valid 6 digit pincode.");
+
 input.focus();
+
 return;
+
 }
+
 selectedPincode=v;
-updateLocationUI();
+
 renderShops();
+
 }
+
+/* RESET FILTERS */
 
 function resetFilters(){
+
 selectedCategory="";
 selectedPincode="";
+
 $("pincodeInput").value="";
+
 updateActiveCategory();
-updateLocationUI();
+
 renderShops();
+
 }
 
-/* INTEREST FORM (WhatsApp 9092035926) */
+/* INTEREST FORM */
+
 function openInterestedWhatsApp(){
+
 const sel=$("leadCategory");
+
 if(!sel.options.length){
-sel.innerHTML='<option value="">Select category</option>'+categories.map(c=>'<option>'+escapeHtml(c)+'</option>').join("");
+
+sel.innerHTML=
+'<option value="">Select category</option>'+
+categories.map(c=>'<option>'+escapeHtml(c)+'</option>').join("");
+
 }
+
 $("leadErr").textContent="";
+
 $("leadModal").classList.add("open");
+
 document.body.style.overflow="hidden";
+
 setTimeout(()=>$("leadName").focus(),60);
+
 }
 
 function closeLeadForm(){
+
 $("leadModal").classList.remove("open");
+
 document.body.style.overflow="";
+
 }
 
 function submitLeadForm(e){
+
 e.preventDefault();
+
 const name=$("leadName").value.trim();
+
 const biz=$("leadShop").value.trim();
+
 const mobile=cleanPhoneNumber($("leadMobile").value);
+
 const cat=$("leadCategory").value;
+
 const area=$("leadArea").value.trim();
+
 const note=$("leadNote").value.trim();
+
 const err=$("leadErr");
 
-if(!name){err.textContent="Enter your name.";$("leadName").focus();return;}
-if(!biz){err.textContent="Enter your service or business name.";$("leadShop").focus();return;}
-if(!mobile){err.textContent="Enter a valid 10 digit mobile number.";$("leadMobile").focus();return;}
-if(!cat){err.textContent="Select your service category.";$("leadCategory").focus();return;}
-if(!area){err.textContent="Enter your area or pincode.";$("leadArea").focus();return;}
+if(!name){
+err.textContent="Enter your name.";
+$("leadName").focus();
+return;
+}
+
+if(!biz){
+err.textContent="Enter your service or business name.";
+$("leadShop").focus();
+return;
+}
+
+if(!mobile){
+err.textContent="Enter a valid 10 digit mobile number.";
+$("leadMobile").focus();
+return;
+}
+
+if(!cat){
+err.textContent="Select your service category.";
+$("leadCategory").focus();
+return;
+}
+
+if(!area){
+err.textContent="Enter your area or pincode.";
+$("leadArea").focus();
+return;
+}
 
 const msg="Hi Pyncode.in, I want to list my service.\n\n"+
 "Name: "+name+"\n"+
@@ -752,161 +1135,257 @@ const msg="Hi Pyncode.in, I want to list my service.\n\n"+
 "Area / Pincode: "+area+
 (note?"\nServices offered: "+note:"");
 
-window.open("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+window.open(
+"https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg),
+"_blank",
+"noopener"
+);
+
 $("leadForm").reset();
+
 closeLeadForm();
+
 }
 
 document.addEventListener("keydown",function(e){
+
 if(e.key==="Escape")closeLeadForm();
+
 });
 
-/* CARD */
+/* SERVICE CARD */
 
 function buildShopCard(s){
-  const name=escapeHtml(s.name||"Unnamed Service Provider");
-  const cat=escapeHtml(s.category||"Service Provider");
-  const place=escapeHtml(s.location||s.address||"Location available");
-  const img=escapeHtml(s.image||"/icon-512.png");
-  const phone=cleanPhoneNumber(s.phone);
-  const wa=cleanPhoneNumber(s.whatsapp||s.phone);
-  const dist=formatDistance(s.distance);
 
-  const callBtn=phone
-    ?'<a href="tel:+91'+phone+'" class="act">'+icon("phone")+'Call</a>'
-    :'<span class="act">'+icon("phone")+'Call</span>';
+const name=escapeHtml(s.name||"Unnamed Service Provider");
 
-  const waBtn=wa
-    ?'<a href="https://wa.me/91'+wa+'" target="_blank" rel="noopener" class="act wa">'+waIcon()+'WhatsApp</a>'
-    :'<span class="act wa">'+waIcon()+'WhatsApp</span>';
+const cat=escapeHtml(s.category||"Service Provider");
 
-  const offBtn=s.id
-    ?'<a href="category-shop-current-offer.html?shop_id='+encodeURIComponent(s.id)+'" class="act offer">'+icon("gift")+'Offers</a>'
-    :"";
+const place=escapeHtml(s.location||s.address||"Location available");
 
-  return '<article class="shop-card">'+
-    '<div class="shop-image-wrap">'+
-      '<img class="shop-image" src="'+img+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;this.src=\'/icon-512.png\'">'+
-      '<span class="badge verified">'+icon("check")+'Verified</span>'+
-      (dist?'<span class="badge distance">'+icon("pin")+escapeHtml(dist)+'</span>':"")+
-    '</div>'+
-    '<div class="shop-body">'+
-      '<div class="shop-name" title="'+name+'">'+name+'</div>'+
-      '<div class="shop-category">'+cat+'</div>'+
-      '<div class="shop-location">'+icon("pin")+'<span>'+place+'</span></div>'+
-      (s.rating?'<div class="shop-rating"><span class="star">★</span> '+escapeHtml(String(s.rating))+'</div>':"")+
-      '<div class="shop-actions">'+callBtn+waBtn+offBtn+'</div>'+
-    '</div>'+
-  '</article>';
+const img=escapeHtml(s.image||"/icon-512.png");
+
+const phone=cleanPhoneNumber(s.phone);
+
+const wa=cleanPhoneNumber(s.whatsapp||s.phone);
+
+const callBtn=phone
+?'<a href="tel:+91'+phone+'" class="act">'+icon("phone")+'Call</a>'
+:'<span class="act">'+icon("phone")+'Call</span>';
+
+const waBtn=wa
+?'<a href="https://wa.me/91'+wa+'" target="_blank" rel="noopener" class="act wa">'+waIcon()+'WhatsApp</a>'
+:'<span class="act wa">'+waIcon()+'WhatsApp</span>';
+
+const offBtn=s.id
+?'<a href="category-shop-current-offer.html?shop_id='+encodeURIComponent(s.id)+'" class="act offer">'+icon("gift")+'Offers</a>'
+:"";
+
+return '<article class="shop-card">'+
+
+'<div class="shop-image-wrap">'+
+
+'<img class="shop-image" src="'+img+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;this.src=\'/icon-512.png\'">'+
+
+'<span class="badge verified">'+icon("check")+'Verified</span>'+
+
+'</div>'+
+
+'<div class="shop-body">'+
+
+'<div class="shop-name" title="'+name+'">'+name+'</div>'+
+
+'<div class="shop-category">'+cat+'</div>'+
+
+'<div class="shop-location">'+icon("pin")+'<span>'+place+'</span></div>'+
+
+(s.rating?'<div class="shop-rating"><span class="star">★</span> '+escapeHtml(String(s.rating))+'</div>':"")+
+
+'<div class="shop-actions">'+callBtn+waBtn+offBtn+'</div>'+
+
+'</div>'+
+
+'</article>';
+
 }
 
+/* EMPTY STATE */
 
 function emptyHtml(ic,title,text,label,fn){
-return '<div class="shop-empty">'+icon(ic)+'<div class="shop-empty-title">'+title+'</div><div class="shop-empty-text">'+text+'</div>'+
-(label?'<button type="button" class="empty-btn" onclick="'+fn+'">'+label+'</button>':"")+'</div>';
+
+return '<div class="shop-empty">'+
+icon(ic)+
+'<div class="shop-empty-title">'+title+'</div>'+
+'<div class="shop-empty-text">'+text+'</div>'+
+(label?'<button type="button" class="empty-btn" onclick="'+fn+'">'+label+'</button>':"")+
+'</div>';
+
 }
 
-/* RENDER */
+/* RENDER SERVICES */
+
 function renderShops(){
+
 const grid=$("shopGrid");
-const active=locOn();
-const radiusMode=active&&!selectedPincode;
 
-let list=allShops.filter(function(s){
-const catOk=!selectedCategory||String(s.category).toLowerCase()===selectedCategory.toLowerCase();
-const pinOk=!selectedPincode||String(s.pincode).trim()===selectedPincode;
+const list=allShops.filter(function(s){
+
+const catOk=!selectedCategory ||
+
+String(s.category||"").trim().toLowerCase()===selectedCategory.trim().toLowerCase();
+
+const shopPin=String(s.pincode||"").replace(/\D/g,"");
+
+const pinOk=!selectedPincode || shopPin===selectedPincode;
+
 return catOk&&pinOk;
-}).map(function(s){
-return Object.assign({},s,{distance:active&&hasValidCoordinates(s.latitude,s.longitude)?calculateDistance(userLatitude,userLongitude,s.latitude,s.longitude):null});
+
 });
 
-if(radiusMode){
-list=list.filter(function(s){
-if(s.distance!==null)return s.distance<=selectedRadiusKm;
-return userPincode&&String(s.pincode).trim()===userPincode;
-});
-}
+$("shopListTitle").textContent=selectedCategory||"All services";
 
-if(active){
-list.sort((a,b)=>(a.distance??1e9)-(b.distance??1e9));
-}
-
-$("shopListTitle").textContent=selectedCategory||(active?"Services near you":"All services");
-$("shopListCount").textContent=list.length+(list.length===1?" Service Provider":" Service Providers")+
-(radiusMode?" within "+selectedRadiusKm+" km":"")+
+$("shopListCount").textContent=list.length+
+(list.length===1?" Service Provider":" Service Providers")+
 (selectedPincode?" in "+selectedPincode:"");
 
 if(!list.length){
-grid.innerHTML=radiusMode
-?emptyHtml("search","No providers within "+selectedRadiusKm+" km","No registered service providers in this area yet. Try a bigger radius or view every service.","Show all services","clearLocation()")
-:emptyHtml("search","No service providers found","Try another service category, radius or pincode.","Clear filters","resetFilters()");
+
+grid.innerHTML=emptyHtml(
+"search",
+"No service providers found",
+selectedPincode
+? "No registered services found for pincode "+escapeHtml(selectedPincode)+". Try another pincode."
+: "No registered services found in this category yet.",
+selectedPincode||selectedCategory?"Clear filters":"",
+"resetFilters()"
+);
+
 return;
+
 }
 
 grid.innerHTML=list.map(buildShopCard).join("");
+
 }
 
-/* LOAD FROM SUPABASE */
+/* LOAD SERVICES FROM SUPABASE */
+
 async function loadShopsFromSupabase(){
+
 const grid=$("shopGrid");
+
 try{
-const result=await supabaseClient.from("shops").select("*").eq("listing_type","service").order("created_at",{ascending:false});
+
+const result=await supabaseClient
+.from("shops")
+.select("*")
+.eq("listing_type","service")
+.order("created_at",{ascending:false});
+
 if(result.error)throw result.error;
 
-allShops=(result.data||[]).filter(s=>s.listing_type==="service").map(function(s){
-const ok=hasValidCoordinates(s.latitude,s.longitude);
+allShops=(result.data||[])
+.filter(s=>s.listing_type==="service")
+.map(function(s){
+
 return{
+
 id:s.id,
+
 name:s.shop_name||"Unnamed Service Provider",
+
 category:s.category||"Service Provider",
+
 location:[s.area,s.city].filter(Boolean).join(", "),
+
 pincode:s.pincode||"",
+
 address:s.address||"",
+
 image:s.shop_image||"",
+
 phone:s.mobile||s.owner_mobile||"",
+
 whatsapp:s.whatsapp||"",
-rating:s.rating||"",
-latitude:ok?Number(s.latitude):null,
-longitude:ok?Number(s.longitude):null
+
+rating:s.rating||""
+
 };
+
 });
 
 renderShops();
+
 }catch(error){
+
 console.error("Error loading registered service providers:",error);
+
 $("shopListCount").textContent="Could not load";
-grid.innerHTML=emptyHtml("alert","Unable to load service providers","Check your connection and try again.","Try again","loadShopsFromSupabase()");
-}
+
+grid.innerHTML=emptyHtml(
+"alert",
+"Unable to load service providers",
+"Check your connection and try again.",
+"Try again",
+"loadShopsFromSupabase()"
+);
+
 }
 
-/* BOTTOM NAV */
+}
+
+/* BOTTOM NAVIGATION */
+
 function setupBottomNavigation(){
+
 const current=window.location.pathname.split("/").pop().toLowerCase();
+
 document.querySelectorAll(".bottom-nav-item").forEach(function(item){
+
 const target=(item.getAttribute("href")||"").split("/").pop().toLowerCase();
+
 item.classList.toggle("active",target===current);
+
 });
+
 }
 
-/* INIT */
+/* INITIALIZE */
+
 function initialize(){
-document.querySelectorAll(".wa-slot").forEach(function(el){el.innerHTML=waIcon();});
+
+document.querySelectorAll(".wa-slot").forEach(function(el){
+
+el.innerHTML=waIcon();
+
+});
 
 loadCategoryFromURL();
+
 loadCategoryFilter();
+
 updateActiveCategory();
 
 $("searchButton").onclick=searchByPincode;
-const pin=$("pincodeInput");
-pin.addEventListener("keydown",function(e){if(e.key==="Enter")searchByPincode();});
-pin.addEventListener("input",function(e){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);});
 
-$("useLocationButton").onclick=toggleLocation;
-setupRadiusFilter();
-restoreSavedLocation();
-updateLocationUI();
+const pin=$("pincodeInput");
+
+pin.addEventListener("keydown",function(e){
+
+if(e.key==="Enter")searchByPincode();
+
+});
+
+pin.addEventListener("input",function(e){
+
+e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);
+
+});
+
 setupBottomNavigation();
+
 loadShopsFromSupabase();
+
 }
 
 document.addEventListener("DOMContentLoaded",initialize);

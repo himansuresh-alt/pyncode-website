@@ -64,10 +64,6 @@ a{color:inherit;text-decoration:none}
   padding:22px 0 16px;
   border-radius:0 0 28px 28px;
 }
-.area-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 7px 7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
-.area-chip>.ic{width:15px;height:15px;color:var(--b1)}
-#areaName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.area-change{padding:4px 10px;border-radius:999px;background:#fff;color:var(--ink);font-size:10px;font-weight:800}
 .hero h1{
   margin-top:12px;
   font-size:clamp(26px,5.5vw,40px);
@@ -107,51 +103,6 @@ a{color:inherit;text-decoration:none}
   font-size:12px;
   cursor:pointer;
 }
-.loc-card{
-  margin-top:8px;
-  padding:8px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:13px;
-}
-.loc-title{
-  font-size:12px;
-  font-weight:800;
-}
-
-.loc-status{
-  margin-top:2px;
-  font-size:11px;
-  color:#aab2c8;
-  line-height:1.35;
-}
-
-.loc-btn{
-  flex-shrink:0;
-  height:34px;
-  padding:0 11px;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:0;
-  border-radius:9px;
-  background:#fff;
-  color:var(--ink);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-}
-.loc-btn.active{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.loc-btn:disabled{opacity:.6;cursor:wait}
-.radius{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.radius[hidden]{display:none}
-.radius-label{font-size:12px;font-weight:700;color:#aab2c8}
-.radius-button{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
-.radius-button.active{background:#fff;color:var(--ink);border-color:#fff}
 
 /* CATEGORIES */
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px}
@@ -218,12 +169,6 @@ a{color:inherit;text-decoration:none}
   left:7px;
   background:#fff;
   color:#159653;
-}
-
-.distance {
-  right:7px;
-  background:rgba(14,19,34,.8);
-  color:#fff;
 }
 
 .shop-body {
@@ -334,8 +279,6 @@ span.act {
 .btn-dark,.btn-light{height:36px;padding:0 10px;font-size:11px}
 .head-actions{gap:5px}
 .hide-s{display:none}
-.loc-card{flex-direction:column;align-items:stretch}
-.loc-btn{justify-content:center}
 .hero-ctas>*{flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -345,11 +288,11 @@ span.act {
 .bottom-nav-item[href="ads.html"] {
     display: none !important;
 }
-  
+
 </style>
 </head>
 
-  <body>
+<body>
 
 <header class="header">
   <a href="index.html" class="logo" aria-label="Pyncode.in Home">
@@ -365,33 +308,12 @@ span.act {
 <section class="hero">
   <div class="wrap">
 
-    <button type="button" class="area-chip" id="areaChip">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-      <span id="areaName">Detecting location...</span>
-      <span class="area-change">Refresh</span>
-    </button>
-
     <h1>Turn Your Shop Online Today</h1>
 
     <div class="search-box">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="pincodeInput" class="pincode-input" type="text" inputmode="numeric" maxlength="6" placeholder="Search by pincode" autocomplete="postal-code" aria-label="Pincode">
       <button id="searchButton" class="search-btn" type="button">Search</button>
-    </div>
-
-    <div class="loc-card">
-      <div>
-        <div class="loc-title">Your location</div>
-        <div class="loc-status" id="locationStatus">Use your current location to see nearby registered QR Stores sorted by distance.</div>
-      </div>
-      <button id="useLocationButton" class="loc-btn" type="button">Use my location</button>
-    </div>
-
-    <div class="radius" id="radiusSection" hidden>
-      <span class="radius-label">Within</span>
-      <button type="button" class="radius-button" data-radius="2">2 km</button>
-      <button type="button" class="radius-button active" data-radius="5">5 km</button>
-      <button type="button" class="radius-button" data-radius="10">10 km</button>
     </div>
 
   </div>
@@ -421,23 +343,18 @@ span.act {
   <a href="ads.html" class="bottom-nav-item"><span class="nav-icon">📢</span><span>Ads</span></a>
 </nav>
 
-    <script>
+<script>
 
-const SUPABASE_URL="https://mtuspuehsxsjoaxoenen.supabase.co";
+  const SUPABASE_URL="https://mtuspuehsxsjoaxoenen.supabase.co";
 const SUPABASE_KEY="sb_publishable_JpopjwDVjFvsDjXeG_56NQ_k3nA2mU6";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
-const LOCATION_STORAGE_KEY="pyncode_user_location";
 const OWNER_WA="919092035926";
 
 let allShops=[];
 let selectedCategory="";
 let selectedPincode="";
-let userLatitude=null;
-let userLongitude=null;
-let userAreaName="";
-let selectedRadiusKm=5;
 
 const categories=["Grocery & Provision Stores","Supermarkets","Fruits & Vegetable Shops","Milk & Dairy Shops","Chicken & Mutton Shops","Fish & Seafood Shops","Bakeries","Cleaning & Home Care Stores","Hotels & Fast Food","Tea, Juice & Snacks Shops","Clothing Stores","Footwear Stores","Mobile & Accessories Shops","Computer & Electronics Stores","Pharmacy & Medical Shops","Cosmetics & Fancy Stores","Gift Shops","Home & Kitchen Stores","Kids & Baby Stores","Stationery & Book Shops","Hardware & Electrical Shops","Paint & Plumbing Stores","Furniture Stores","Plants & Gardening Stores","Auto Spare Parts & Service","Tyre & Battery Shops","Salon & Beauty Parlours","Pet Supplies & Pet Shops","Wholesale Shops","Online Sellers & E-commerce"];
 
@@ -475,139 +392,7 @@ if(p.startsWith("91")&&p.length===12)p=p.slice(2);
 return p.length===10?p:"";
 }
 
-function validCoordinate(lat,lng){
-if(lat===null||lng===null||lat===undefined||lng===undefined||lat===""||lng==="")return false;
-const a=Number(lat),b=Number(lng);
-return Number.isFinite(a)&&Number.isFinite(b)&&a>=-90&&a<=90&&b>=-180&&b<=180;
-}
-
-function calculateDistance(lat1,lon1,lat2,lon2){
-const r=Math.PI/180;
-const dLat=(lat2-lat1)*r,dLon=(lon2-lon1)*r;
-const a=Math.sin(dLat/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
-return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-
-function formatDistance(d){
-if(!Number.isFinite(d))return "";
-return d<1?Math.round(d*1000)+" m away":d.toFixed(1)+" km away";
-}
-
-function buildDirectionsUrl(lat,lng){
-if(!validCoordinate(lat,lng))return "";
-return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(lat+","+lng);
-}
-
-/* LOCATION UI */
-function setStatus(msg){
-$("locationStatus").textContent=msg;
-}
-
-function updateAreaUI(){
-const el=$("areaName");
-if(userAreaName)el.textContent=userAreaName;
-else if(validCoordinate(userLatitude,userLongitude))el.textContent="Your location";
-else el.textContent="Detecting location...";
-}
-
-function updateLocationUI(){
-const on=validCoordinate(userLatitude,userLongitude);
-const btn=$("useLocationButton");
-btn.className="loc-btn"+(on?" active":"");
-btn.innerHTML=icon(on?"refresh":"target")+(on?"Refresh location":"Use my location");
-$("radiusSection").hidden=!on;
-document.querySelectorAll(".radius-button").forEach(b=>b.classList.toggle("active",Number(b.dataset.radius)===selectedRadiusKm));
-}
-
-function selectRadius(r){
-selectedRadiusKm=Number(r)||5;
-updateLocationUI();
-renderShops(allShops);
-}
-
-function saveUserLocation(){
-if(!validCoordinate(userLatitude,userLongitude))return;
-try{localStorage.setItem(LOCATION_STORAGE_KEY,JSON.stringify({latitude:userLatitude,longitude:userLongitude,area:userAreaName,savedAt:Date.now()}));}catch(e){}
-}
-
-function restoreUserLocation(){
-try{
-const s=JSON.parse(localStorage.getItem(LOCATION_STORAGE_KEY)||"null");
-if(validCoordinate(s?.latitude,s?.longitude)){
-userLatitude=Number(s.latitude);
-userLongitude=Number(s.longitude);
-userAreaName=s.area||"";
-setStatus("Saved location is active. Showing nearby QR Stores.");
-return true;
-}
-}catch(e){}
-return false;
-}
-
-async function detectAreaName(lat,lng){
-let label="";
-try{
-const res=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&addressdetails=1&accept-language=en&lat="+lat+"&lon="+lng);
-const a=(await res.json()).address||{};
-const area=a.suburb||a.neighbourhood||a.city_district||a.quarter||a.village||a.hamlet||a.town||"";
-const city=a.city||a.town||a.state_district||a.county||"";
-label=area?(city&&city!==area?area+", "+city:area):city;
-}catch(e){}
-if(!label){
-try{
-const res=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en&latitude="+lat+"&longitude="+lng);
-const d=await res.json();
-const area=d.locality||"",city=d.city||"";
-label=area?(city&&city!==area?area+", "+city:area):city;
-}catch(e){}
-}
-if(label){
-userAreaName=label;
-saveUserLocation();
-setStatus("Detected: "+label+". Showing nearby QR Stores.");
-}
-updateAreaUI();
-renderShops(allShops);
-}
-
-function requestUserLocation(isAuto){
-if(!navigator.geolocation){
-setStatus("Location is not supported by this browser.");
-return;
-}
-const btn=$("useLocationButton");
-btn.disabled=true;
-btn.innerHTML=icon("target")+"Getting location...";
-setStatus("Please allow location access in your browser.");
-
-navigator.geolocation.getCurrentPosition(
-function(p){
-const prevLat=userLatitude,prevLng=userLongitude;
-userLatitude=Number(p.coords.latitude);
-userLongitude=Number(p.coords.longitude);
-const moved=validCoordinate(prevLat,prevLng)?calculateDistance(prevLat,prevLng,userLatitude,userLongitude):Infinity;
-saveUserLocation();
-btn.disabled=false;
-setStatus("Location added. Showing nearby QR Stores.");
-updateLocationUI();
-updateAreaUI();
-renderShops(allShops);
-if(!userAreaName||moved>0.3)detectAreaName(userLatitude,userLongitude);
-},
-function(error){
-btn.disabled=false;
-updateLocationUI();
-if(validCoordinate(userLatitude,userLongitude))return;
-let msg="Unable to get your location. Please try again or enter a pincode.";
-if(error.code===1)msg="Location permission was denied. Allow location access, or enter a pincode.";
-setStatus(msg);
-$("areaName").textContent="Location off";
-},
-{enableHighAccuracy:true,timeout:15000,maximumAge:300000}
-);
-}
-
-      /* CATEGORIES */
+/* CATEGORIES */
 function loadCategories(){
 const box=$("categoryFilter");
 box.innerHTML="";
@@ -635,7 +420,6 @@ b.classList.toggle("active",i===0&&!selectedCategory);
 
 /* DATA */
 function normalizeShop(s){
-const ok=validCoordinate(s.latitude,s.longitude);
 return{
 id:s.id,
 name:s.shop_name||"Unnamed QR Store",
@@ -651,9 +435,7 @@ image:s.shop_image||"icon-512.png",
 listingType:s.listing_type||"",
 liveQrEnabled:s.live_qr_enabled===true,
 liveQrStatus:s.live_qr_status||"",
-liveQrToken:s.live_qr_token||"",
-latitude:ok?Number(s.latitude):null,
-longitude:ok?Number(s.longitude):null
+liveQrToken:s.live_qr_token||""
 };
 }
 
@@ -668,7 +450,6 @@ return "Location details unavailable";
 
 function buildShopCard(s){
   const name=escapeHtml(s.name);
-  const dist=formatDistance(s.distance);
   const visit=s.liveQrToken
     ?"live-qr-shop.html?token="+encodeURIComponent(s.liveQrToken)
     :"";
@@ -681,7 +462,6 @@ function buildShopCard(s){
     '<div class="shop-image-wrap">'+
       '<img class="shop-image" src="'+escapeHtml(s.image)+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;this.src=\'icon-512.png\'">'+
       '<span class="badge verified">'+icon("qr")+'QR Store</span>'+
-      (dist?'<span class="badge distance">'+icon("pin")+escapeHtml(dist)+'</span>':"")+
     '</div>'+
     '<div class="shop-body">'+
       '<div class="shop-name" title="'+name+'">'+name+'</div>'+
@@ -690,7 +470,6 @@ function buildShopCard(s){
       '<div class="shop-actions">'+visitBtn+'</div>'+
     '</div></article>';
 }
-
 
 function emptyHtml(ic,title,text){
 return '<div class="shop-empty">'+icon(ic)+'<div class="shop-empty-title">'+title+'</div><div class="shop-empty-text">'+escapeHtml(text)+'</div></div>';
@@ -704,31 +483,13 @@ if(selectedCategory){
 results=results.filter(s=>String(s.category||"").toLowerCase()===selectedCategory.toLowerCase());
 }
 if(selectedPincode){
-results=results.filter(s=>String(s.pincode||"").trim()===selectedPincode);
-}
-
-if(selectedPincode){
-/* Pincode search shows every eligible store for that pincode */
-results=results.map(s=>({...s,distance:null}));
-}else if(validCoordinate(userLatitude,userLongitude)){
-results=results.map(function(s){
-const c={...s,distance:null};
-if(validCoordinate(c.latitude,c.longitude)){
-c.distance=calculateDistance(userLatitude,userLongitude,c.latitude,c.longitude);
-}
-return c;
-}).filter(s=>Number.isFinite(s.distance)&&s.distance<=selectedRadiusKm);
-results.sort((a,b)=>a.distance-b.distance);
-}else{
-results=[];
+results=results.filter(s=>String(s.pincode||"").replace(/\D/g,"")===selectedPincode);
 }
 
 const grid=$("shopGrid");
 if(!results.length){
-let text="No registered QR Stores found within "+selectedRadiusKm+" KM. Try a larger radius.";
-if(!validCoordinate(userLatitude,userLongitude)&&!selectedPincode){
-text="Allow location access or enter a pincode to find registered QR Stores near you.";
-}else if(selectedPincode){
+let text="No registered QR Stores found.";
+if(selectedPincode){
 text="No registered QR Stores found for this pincode.";
 }
 grid.innerHTML=emptyHtml("search","No registered QR Stores found",text);
@@ -761,8 +522,6 @@ listing_type,
 live_qr_enabled,
 live_qr_token,
 live_qr_status,
-latitude,
-longitude,
 created_at
 `)
 .order("created_at",{ascending:false});
@@ -801,23 +560,13 @@ document.addEventListener("DOMContentLoaded",function(){
 document.querySelectorAll(".wa-slot").forEach(function(el){el.innerHTML=waIcon();});
 
 loadCategories();
-restoreUserLocation();
-updateLocationUI();
-updateAreaUI();
 
 const pin=$("pincodeInput");
 pin.addEventListener("input",function(e){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);});
 pin.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();searchPincode();}});
-
-document.querySelectorAll(".radius-button").forEach(function(b){
-b.addEventListener("click",function(){selectRadius(b.dataset.radius);});
-});
-$("useLocationButton").addEventListener("click",function(){requestUserLocation(false);});
-$("areaChip").addEventListener("click",function(){requestUserLocation(false);});
 $("searchButton").addEventListener("click",searchPincode);
 
 loadShops();
-requestUserLocation(true);
 });
 
 </script>
