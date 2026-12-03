@@ -528,7 +528,8 @@ created_at
 if(error)throw error;
 
 allShops=(data||[]).filter(function(s){
-return (s.live_qr_enabled===true&&s.live_qr_status==="active")||(s.listing_type==="nearby");
+  return s.live_qr_enabled === true &&
+         s.live_qr_status === "active";
 }).map(normalizeShop);
 
 renderShops(allShops);
