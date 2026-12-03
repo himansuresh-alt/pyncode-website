@@ -719,9 +719,7 @@ body{
 
     width:100%;
 
-    max-wid
-
-  th:1180px;
+    max-width:1180px;
 
     margin:
         23px auto 0;
@@ -1793,6 +1791,46 @@ body{
 
     .pyncode-register-cta::after {
         font-size: 16px;
+    }
+}
+
+  /* PREMIUM HORIZONTAL CATEGORY SCROLL */
+
+.category-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 5px 2px 14px;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+}
+
+.category-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.category-card {
+    flex: 0 0 220px;
+    min-width: 220px;
+
+    scroll-snap-align: start;
+}
+
+@media(max-width:700px) {
+    .category-grid {
+        gap: 10px;
+    }
+
+    .category-card {
+        flex: 0 0 190px;
+        min-width: 190px;
     }
 }
 </style>
