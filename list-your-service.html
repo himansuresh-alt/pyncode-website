@@ -37,38 +37,7 @@ body{
 }
 
 
-/* HEADER */
 
-header{
-    width:100%;
-    height:72px;
-    background:#fff;
-    border-bottom:1px solid #e8e8e8;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 5%;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:800;
-    color:#111;
-}
-
-.home-btn{
-    text-decoration:none;
-    color:#111;
-    font-size:15px;
-    font-weight:700;
-    border:1px solid #ddd;
-    padding:10px 18px;
-    border-radius:10px;
-    background:#fff;
-}
-
-
-/* MAIN */
 
 main{
     width:100%;
@@ -148,54 +117,7 @@ main{
 }
 
 
-/* LOCATION */
 
-.location-box{
-    border:1px solid #e0e0e0;
-    border-radius:12px;
-    padding:16px;
-    background:#fafafa;
-}
-
-.location-button{
-    width:100%;
-    border:1px solid #111;
-    background:#fff;
-    color:#111;
-    padding:13px 15px;
-    border-radius:10px;
-    font-size:15px;
-    font-weight:800;
-    cursor:pointer;
-}
-
-.location-button:hover{
-    background:#111;
-    color:#fff;
-}
-
-.location-button:disabled{
-    opacity:.7;
-    cursor:not-allowed;
-}
-
-.location-status{
-    margin-top:9px;
-    font-size:13px;
-    line-height:1.5;
-    color:#777;
-}
-
-.location-status.success{
-    color:#16803c;
-}
-
-.location-status.error{
-    color:#d62828;
-}
-
-
-/* PHOTO */
 
 #serviceImagePreview img{
     display:block;
@@ -242,95 +164,7 @@ main{
 }
 
 
-/* FOOTER */
 
-.footer{
-    width:100%;
-    background:#111;
-    color:#fff;
-    padding:32px 5%;
-    text-align:left;
-    margin-top:auto;
-}
-
-.footer-inner{
-    width:100%;
-    max-width:1200px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:1.2fr 1fr auto;
-    align-items:center;
-    gap:30px;
-}
-
-.footer-title{
-    font-size:21px;
-    font-weight:800;
-}
-
-.footer-text{
-    color:#aaa;
-    font-size:13px;
-    line-height:1.5;
-    margin-top:8px;
-}
-
-.footer-links{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.footer-links a{
-    color:#aaa !important;
-    text-decoration:none !important;
-    font-size:13px;
-}
-
-.footer-separator{
-    color:#555;
-}
-
-.footer-contact{
-    border-left:1px solid #444;
-    padding-left:28px;
-    min-width:200px;
-}
-
-.footer-ad{
-    color:#aaa;
-    font-size:12px;
-    margin-bottom:5px;
-}
-
-.footer-contact a{
-    display:block;
-    color:#fff !important;
-    text-decoration:none !important;
-    font-size:15px;
-    font-weight:800;
-}
-
-.footer-number{
-    font-size:20px !important;
-    margin-top:2px;
-}
-
-.footer-copy{
-    width:100%;
-    max-width:1200px;
-    margin:25px auto 0;
-    padding-top:18px;
-    border-top:1px solid #292929;
-    color:#777 !important;
-    font-size:12px;
-    text-align:center;
-}
-
-
-/* MOBILE */
 
 @media(max-width:800px){
 
@@ -394,20 +228,7 @@ main{
 
 <body>
 
-<header>
 
-    <div class="logo">
-        Pyncode.in
-    </div>
-
-    <a
-        href="index.html"
-        class="home-btn"
-    >
-        Home
-    </a>
-
-</header>
 
 
 <main>
@@ -417,7 +238,7 @@ main{
     </h1>
 
     <p class="page-subtitle">
-        Register your service and help customers find you near their location.
+        Register your service and help customers discover your business.
     </p>
 
 
@@ -721,49 +542,7 @@ main{
             </div>
 
 
-            <!-- SERVICE LOCATION -->
-
-            <div class="form-group">
-
-                <label>
-                    Service Location *
-                </label>
-
-                <div class="location-box">
-
-                    <button
-                        type="button"
-                        id="useLocationButton"
-                        class="location-button"
-                    >
-                        📍 Use My Current Location
-                    </button>
-
-                    <div
-                        id="locationStatus"
-                        class="location-status"
-                    >
-                        Add your exact service location so customers can find you nearby.
-                    </div>
-
-                    <input
-                        type="hidden"
-                        id="latitude"
-                        value=""
-                    >
-
-                    <input
-                        type="hidden"
-                        id="longitude"
-                        value=""
-                    >
-
-                </div>
-
-            </div>
-
-
-            <!-- DESCRIPTION -->
+            
 
             <div class="form-group">
 
@@ -796,7 +575,7 @@ main{
                 <small
                     style="display:block;margin-top:6px;color:#777;"
                 >
-                    Upload your service photo (JPG or PNG, max 5MB)
+                    Upload your service photo (JPG or PNG, max 5MB). Image will be automatically compressed to 500KB or less.
                 </small>
 
                 <div id="serviceImagePreview"></div>
@@ -828,81 +607,7 @@ main{
 </main>
 
 
-<!-- FOOTER -->
 
-<footer class="footer">
-
-    <div class="footer-inner">
-
-
-        <div class="footer-brand">
-
-            <div class="footer-title">
-                Pyncode.in
-            </div>
-
-            <div class="footer-text">
-                Find Local Service Professionals Near You.
-            </div>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="#">
-                Privacy Policy
-            </a>
-
-            <span class="footer-separator">
-                |
-            </span>
-
-            <a href="#">
-                Terms
-            </a>
-
-            <span class="footer-separator">
-                |
-            </span>
-
-            <a href="#">
-                Contact
-            </a>
-
-        </div>
-
-
-        <div class="footer-contact">
-
-            <div class="footer-ad">
-                For Advertisement
-            </div>
-
-            <a href="tel:9092035926">
-                Call or WhatsApp
-            </a>
-
-            <a
-                class="footer-number"
-                href="https://wa.me/919092035926"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                9092035926
-            </a>
-
-        </div>
-
-
-    </div>
-
-
-    <div class="footer-copy">
-        © 2026 Pyncode.in. All rights reserved.
-    </div>
-
-</footer>
 
   <script>
 
@@ -955,217 +660,150 @@ const serviceImagePreview =
     );
 
 
-/* =========================
-   LOCATION ELEMENTS
-========================= */
-
-const useLocationButton =
-    document.getElementById(
-        "useLocationButton"
-    );
-
-const locationStatus =
-    document.getElementById(
-        "locationStatus"
-    );
-
-const latitudeInput =
-    document.getElementById(
-        "latitude"
-    );
-
-const longitudeInput =
-    document.getElementById(
-        "longitude"
-    );
-
 
 /* =========================
-   LOCATION STATUS
+   SERVICE IMAGE AUTO COMPRESSOR
+
+   Original image: JPG / PNG
+   Final upload: JPEG
+   Target: Maximum 500KB
 ========================= */
 
-function setLocationStatus(
-    text,
-    type = ""
-){
+async function compressServiceImage(file){
 
-    locationStatus.textContent =
-        text;
+    const MAX_SIZE = 500 * 1024;
 
-    locationStatus.className =
-        "location-status";
+    return new Promise((resolve, reject) => {
 
-    if(type){
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
 
-        locationStatus.classList.add(
-            type
-        );
+        img.onload = async function(){
 
-    }
+            URL.revokeObjectURL(objectUrl);
 
-}
+            try{
 
+                const MAX_WIDTH = 1600;
+                const MAX_HEIGHT = 1600;
 
-/* =========================
-   GET CURRENT LOCATION
-========================= */
+                let width = img.width;
+                let height = img.height;
 
-useLocationButton.addEventListener(
-    "click",
-    function(){
+                if(width > MAX_WIDTH || height > MAX_HEIGHT){
 
-        if(
-            !navigator.geolocation
-        ){
-
-            setLocationStatus(
-                "Location is not supported by this browser.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        useLocationButton.disabled =
-            true;
-
-        useLocationButton.textContent =
-            "📍 Getting Location...";
-
-
-        setLocationStatus(
-            "Please allow location access when your browser asks."
-        );
-
-
-        navigator.geolocation.getCurrentPosition(
-
-            function(position){
-
-                const latitude =
-                    Number(
-                        position.coords.latitude
+                    const ratio = Math.min(
+                        MAX_WIDTH / width,
+                        MAX_HEIGHT / height
                     );
 
-                const longitude =
-                    Number(
-                        position.coords.longitude
-                    );
-
-
-                if(
-                    !Number.isFinite(latitude) ||
-                    !Number.isFinite(longitude)
-                ){
-
-                    setLocationStatus(
-                        "Unable to get a valid location.",
-                        "error"
-                    );
-
-                    useLocationButton.disabled =
-                        false;
-
-                    useLocationButton.textContent =
-                        "📍 Use My Current Location";
-
-                    return;
-
+                    width = Math.round(width * ratio);
+                    height = Math.round(height * ratio);
                 }
 
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
 
-                latitudeInput.value =
-                    latitude;
+                const ctx = canvas.getContext("2d");
 
-                longitudeInput.value =
-                    longitude;
+                ctx.drawImage(img, 0, 0, width, height);
 
+                function createBlob(quality){
 
-                setLocationStatus(
-                    "✓ Service location added successfully.",
-                    "success"
+                    return new Promise(function(resolveBlob){
+
+                        canvas.toBlob(
+                            function(blob){
+                                resolveBlob(blob);
+                            },
+                            "image/jpeg",
+                            quality
+                        );
+
+                    });
+                }
+
+                let quality = 0.85;
+                let blob = await createBlob(quality);
+
+                while(blob && blob.size > MAX_SIZE && quality > 0.30){
+
+                    quality -= 0.05;
+                    blob = await createBlob(quality);
+                }
+
+                let currentWidth = width;
+                let currentHeight = height;
+
+                while(blob && blob.size > MAX_SIZE && currentWidth > 800){
+
+                    currentWidth = Math.round(currentWidth * 0.85);
+                    currentHeight = Math.round(currentHeight * 0.85);
+
+                    canvas.width = currentWidth;
+                    canvas.height = currentHeight;
+
+                    ctx.clearRect(0, 0, currentWidth, currentHeight);
+                    ctx.drawImage(img, 0, 0, currentWidth, currentHeight);
+
+                    quality = 0.75;
+                    blob = await createBlob(quality);
+
+                    while(blob && blob.size > MAX_SIZE && quality > 0.30){
+
+                        quality -= 0.05;
+                        blob = await createBlob(quality);
+                    }
+                }
+
+                if(!blob){
+                    throw new Error("Image compression failed.");
+                }
+
+                if(blob.size > MAX_SIZE){
+                    throw new Error("Unable to compress image below 500KB. Please choose another image.");
+                }
+
+                const compressedFile = new File(
+                    [blob],
+                    "service-image-" + Date.now() + ".jpg",
+                    {
+                        type: "image/jpeg",
+                        lastModified: Date.now()
+                    }
                 );
 
-
-                useLocationButton.disabled =
-                    false;
-
-                useLocationButton.textContent =
-                    "📍 Location Added ✓";
-
-            },
-
-            function(error){
-
-                console.error(
-                    "Location error:",
-                    error
+                console.log(
+                    "Original service image:",
+                    (file.size / 1024).toFixed(1),
+                    "KB"
                 );
 
-
-                let errorMessage =
-                    "Unable to get your location.";
-
-                if(
-                    error.code ===
-                    error.PERMISSION_DENIED
-                ){
-
-                    errorMessage =
-                        "Location permission was denied. Please allow location access.";
-
-                }
-                else if(
-                    error.code ===
-                    error.POSITION_UNAVAILABLE
-                ){
-
-                    errorMessage =
-                        "Your location is currently unavailable.";
-
-                }
-                else if(
-                    error.code ===
-                    error.TIMEOUT
-                ){
-
-                    errorMessage =
-                        "Location request timed out. Please try again.";
-
-                }
-
-
-                setLocationStatus(
-                    errorMessage,
-                    "error"
+                console.log(
+                    "Compressed service image:",
+                    (compressedFile.size / 1024).toFixed(1),
+                    "KB"
                 );
 
+                resolve(compressedFile);
 
-                useLocationButton.disabled =
-                    false;
-
-                useLocationButton.textContent =
-                    "📍 Use My Current Location";
-
-            },
-
-            {
-                enableHighAccuracy:true,
-                timeout:15000,
-                maximumAge:0
             }
+            catch(error){
+                reject(error);
+            }
+        };
 
-        );
+        img.onerror = function(){
 
-    }
-);
+            URL.revokeObjectURL(objectUrl);
 
+            reject(new Error("Unable to read the selected image."));
+        };
 
-/* =========================
-   PHOTO PREVIEW
-========================= */
+        img.src = objectUrl;
+    });
+}
 
 serviceImageInput.addEventListener(
     "change",
@@ -1360,56 +998,6 @@ serviceForm.addEventListener(
         const serviceImageFile =
             serviceImageInput.files[0];
 
-
-        /* =========================
-           GET LOCATION VALUES
-        ========================= */
-
-        const latitude =
-            latitudeInput.value
-                ? Number(
-                    latitudeInput.value
-                  )
-                : null;
-
-
-        const longitude =
-            longitudeInput.value
-                ? Number(
-                    longitudeInput.value
-                  )
-                : null;
-
-
-        /* =========================
-           LOCATION VALIDATION
-        ========================= */
-
-        if(
-            !Number.isFinite(latitude) ||
-            !Number.isFinite(longitude)
-        ){
-
-            message.textContent =
-                "Please add your service location using the location button.";
-
-            message.className =
-                "message error";
-
-            locationStatus.scrollIntoView({
-                behavior:"smooth",
-                block:"center"
-            });
-
-            return;
-
-        }
-
-
-        /* =========================
-           PINCODE VALIDATION
-        ========================= */
-
         if(
             !/^[1-9][0-9]{5}$/.test(
                 pincode
@@ -1480,19 +1068,16 @@ serviceForm.addEventListener(
 
 
         /* =========================
-           SERVICE PHOTO UPLOAD
+           SERVICE PHOTO COMPRESSION
         ========================= */
 
-        let serviceImageUrl = "";
+        let finalServiceImageFile = null;
 
         if(serviceImageFile){
 
-            /* MAX 5MB */
+            /* ORIGINAL FILE SIZE VALIDATION */
 
-            if(
-                serviceImageFile.size >
-                5 * 1024 * 1024
-            ){
+            if(serviceImageFile.size > 5 * 1024 * 1024){
 
                 message.textContent =
                     "Service photo must be less than 5MB.";
@@ -1501,20 +1086,16 @@ serviceForm.addEventListener(
                     "message error";
 
                 return;
-
             }
 
-
-            /* FILE TYPE */
+            /* FILE TYPE VALIDATION */
 
             if(
                 ![
                     "image/jpeg",
                     "image/png",
                     "image/jpg"
-                ].includes(
-                    serviceImageFile.type
-                )
+                ].includes(serviceImageFile.type)
             ){
 
                 message.textContent =
@@ -1524,83 +1105,122 @@ serviceForm.addEventListener(
                     "message error";
 
                 return;
-
             }
 
+            /* COMPRESS TO 500KB */
 
-            /* UNIQUE FILE NAME */
-
-            const fileExtension =
-                serviceImageFile.name
-                .split(".")
-                .pop();
-
-
-            const fileName =
-                "service-" +
-                Date.now() +
-                "-" +
-                Math.random()
-                    .toString(36)
-                    .substring(2,8) +
-                "." +
-                fileExtension;
-
-
-            /* UPLOAD */
-
-            const {
-                error: uploadError
-            } =
-                await supabaseClient
-                .storage
-                .from("shop-images")
-                .upload(
-                    fileName,
-                    serviceImageFile,
-                    {
-                        cacheControl:"3600",
-                        upsert:false
-                    }
-                );
-
-
-            if(uploadError){
-
-                console.error(
-                    "Service image upload error:",
-                    uploadError
-                );
+            try{
 
                 message.textContent =
-                    "Service photo upload failed.";
+                    "Compressing service image...";
+
+                message.className =
+                    "message";
+
+                finalServiceImageFile =
+                    await compressServiceImage(serviceImageFile);
+
+                message.textContent =
+                    "Image compressed successfully. Submitting...";
+
+            }
+            catch(error){
+
+                message.textContent =
+                    error.message ||
+                    "Image compression failed.";
 
                 message.className =
                     "message error";
 
                 return;
-
             }
-
-
-            /* PUBLIC URL */
-
-            const {
-                data: publicUrlData
-            } =
-                supabaseClient
-                .storage
-                .from("shop-images")
-                .getPublicUrl(
-                    fileName
-                );
-
-
-            serviceImageUrl =
-                publicUrlData.publicUrl;
-
         }
 
+        /* =========================
+           DISABLE BUTTON
+        ========================= */
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        /* =========================
+           SERVICE PHOTO UPLOAD
+        ========================= */
+
+        let serviceImageUrl = "";
+
+        if(finalServiceImageFile){
+
+            try{
+
+                const maxSize = 500 * 1024;
+
+                if(finalServiceImageFile.size > maxSize){
+                    throw new Error(
+                        "Compressed image is still above 500KB. Please choose another image."
+                    );
+                }
+
+                if(finalServiceImageFile.type !== "image/jpeg"){
+                    throw new Error("Compressed image format is invalid.");
+                }
+
+                const fileName =
+                    "service-" +
+                    Date.now() +
+                    "-" +
+                    Math.random().toString(36).substring(2,8) +
+                    ".jpg";
+
+                const {
+                    error: uploadError
+                } = await supabaseClient
+                    .storage
+                    .from("shop-images")
+                    .upload(
+                        fileName,
+                        finalServiceImageFile,
+                        {
+                            cacheControl: "3600",
+                            upsert: false,
+                            contentType: "image/jpeg"
+                        }
+                    );
+
+                if(uploadError){
+                    console.error(
+                        "Service image upload error:",
+                        uploadError
+                    );
+                    throw uploadError;
+                }
+
+                const {
+                    data: publicUrlData
+                } = supabaseClient
+                    .storage
+                    .from("shop-images")
+                    .getPublicUrl(fileName);
+
+                serviceImageUrl = publicUrlData.publicUrl;
+
+            }
+            catch(error){
+
+                console.error("Service photo upload error:", error);
+
+                message.textContent =
+                    error.message || "Service photo upload failed.";
+
+                message.className = "message error";
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Your Service";
+
+                return;
+            }
+        }
 
         /* =========================
            DISABLE BUTTON
@@ -1664,10 +1284,10 @@ serviceForm.addEventListener(
                             serviceImageUrl,
 
                         latitude:
-                            latitude,
+                            null,
 
                         longitude:
-                            longitude
+                            null
 
                     }
                 ])
@@ -1707,20 +1327,7 @@ serviceForm.addEventListener(
             serviceImagePreview.innerHTML =
                 "";
 
-
-            latitudeInput.value =
-                "";
-
-            longitudeInput.value =
-                "";
-
-
-            setLocationStatus(
-                "Service location was saved successfully."
-            );
-
-
-            submitButton.textContent =
+submitButton.textContent =
                 "Submitted ✓";
 
 
