@@ -346,6 +346,14 @@ span.act {
     display: none !important;
 }
 
+
+/* ADD YOUR SHOP POPUP */
+.add-shop-modal{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(8,20,14,.62);backdrop-filter:blur(6px)}
+.add-shop-modal.open{display:flex}
+.add-shop-frame{width:min(820px,100%);height:min(94vh,900px);border:0;border-radius:22px;background:#f5f4ef;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.add-shop-close{position:absolute;top:calc(3vh + 2px);right:calc((100vw - min(820px,100%))/2 + 10px);z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#17251f;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+@media(max-width:600px){.add-shop-modal{padding:0;align-items:stretch}.add-shop-frame{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.add-shop-close{top:10px;right:10px}}
+
 </style>
 </head>
 
@@ -357,7 +365,7 @@ span.act {
     <div><span class="pyn"></span>S H O P S<span></span></div>
   </div>
   <div class="head-actions">
-    <a href="list-your-shop.html" class="btn-dark">+ Add Shop</a>
+    <button type="button" class="btn-dark" onclick="openAddShopPopup()">+ Add Shop</button>
  <a href="shopowner-upload-login.html" class="btn-wa">Login</a>
   </div>
 </header>
@@ -432,6 +440,12 @@ span.act {
     <div class="form-err" id="leadErr"></div>
     <button type="submit" class="send-btn"><span class="wa-slot"></span>Send on WhatsApp</button>
   </form>
+</div>
+
+
+<div class="add-shop-modal" id="addShopModal" onclick="if(event.target===this)closeAddShopPopup()">
+  <button type="button" class="add-shop-close" onclick="closeAddShopPopup()" aria-label="Close">×</button>
+  <iframe class="add-shop-frame" id="addShopFrame" src="about:blank" title="Add Your Shop"></iframe>
 </div>
 
 <script>
@@ -609,6 +623,21 @@ closeLeadForm();
 document.addEventListener("keydown",function(e){
 if(e.key==="Escape")closeLeadForm();
 });
+
+function openAddShopPopup(){
+  const modal=document.getElementById("addShopModal");
+  const frame=document.getElementById("addShopFrame");
+  if(!modal||!frame)return;
+  if(frame.src==="about:blank") frame.src="list-your-shop.html?embed=1";
+  modal.classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeAddShopPopup(){
+  const modal=document.getElementById("addShopModal");
+  if(modal)modal.classList.remove("open");
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAddShopPopup();});
 
 /* SHOP CARD */
 
