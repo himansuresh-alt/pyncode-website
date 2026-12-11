@@ -545,7 +545,7 @@ const MODELS={
  pet(r){for(const x of [-2,.2]){box(x,0,-4,1.8,.8,.7,"#5c3a1e");box(x,.8,-4,1.7,.85,.6,"#4dabf7",1);for(let i=0;i<6;i++)box(x-.7+r()*1.4,.9+r()*.6,-3.68,.18,.09,.03,["#ff922b","#fcc419","#f03e3e"][i%3],1);box(x,1.65,-4,1.8,.08,.7,"#212529")}
    shelves(2.4,-4.2,1.6,r,1);for(const x of [-1.8,.6]){box(x,0,-1.8,.9,.4,.45,x<0?"#d9a066":"#f1f3f5");box(x+.45,.3,-1.8,.4,.4,.4,x<0?"#d9a066":"#f1f3f5");for(const d of [-.15,.15])box(x+.55,.68,-1.8+d,.1,.18,.1,"#6b3f19");box(x+.66,.45,-1.8,.1,.12,.16,"#222")}}
 };
-let base, sub;
+let base, sub, roadWalker=null, autoWalk=false;
 
 /* ============ STREET ============ */
 let cat=null, shops=[], world=null, signs=[], movers=[], night=false, SP=10, END=60;
@@ -611,6 +611,7 @@ function buildMovers(){
  const auto=()=>{box(0,.35,0,1.4,.7,2.2,"#f2c200");box(0,1.05,-.15,1.4,.8,1.7,"#222");box(0,1.1,-.15,1.44,.55,1.1,"#9fd3f5");box(0,1.85,-.15,1.5,.12,1.9,"#f2c200");box(0,.55,1.15,.3,.2,.06,"#fff6bf",1);for(const [x,z] of [[-.65,-.65],[.65,-.65],[0,.9]])disc(x,.32,z,.32,.2,"#111")};
  movers.push({m:mk(auto),x:-2.6,z:-10,v:quiet?0:4,a:0});
  movers.push({m:mk(()=>{xf={x:0,z:0,a:-Math.PI/2};car("#dee2e6")}),x:2.6,z:-30,v:quiet?0:-5,a:0});
+  roadWalker=mk(()=>person("#2563eb","#202b3a"));
 }
 
 /* ============ CAMERA ============ */
@@ -683,6 +684,17 @@ function frame(now){
  if(fly){let k=Math.min(1,(now-fly.t0)/fly.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   for(const p of ["x","y","z","yaw","pitch"])cam[p]=fly.a[p]+(fly.b[p]-fly.a[p])*e;
   if(k==1)fly=null}
+  if(autoWalk&&!fly){
+  cam.x+=(0-cam.x)*Math.min(1,dt*2);
+  cam.y=3;
+  cam.yaw=0;
+  cam.pitch=.02;
+
+  cam.z-=0.85*dt;
+
+  if(cam.z<=-END+8)
+    flyTo({x:0,y:3,z:5,yaw:0,pitch:.02},1500);
+  }
  const open=!$("panel").hidden,phone=cv.clientWidth<=700;
  $("app").classList.toggle("po",open);
  const want=[open&&!phone?360/cv.clientWidth:0,open&&phone?-.46:0];
@@ -698,6 +710,14 @@ function frame(now){
  movers.forEach(m=>{m.z+=m.v*dt;if(m.z>18)m.z=-END-6;if(m.z<-END-6)m.z=18;
   if(sel&&m.walk&&Math.sign(m.x)==sel.side&&Math.abs(m.z-sel.z)<sel.w/2)return;
   draw(m.m,m.x,m.walk?.14+Math.abs(Math.sin(m.z*5))*.05:0,m.z,0)});
+  if(autoWalk&&roadWalker)
+  draw(
+    roadWalker,
+    0,
+    .08+Math.abs(Math.sin(now*.006))*.045,
+    cam.z-5.2,
+    0
+  );
  requestAnimationFrame(frame);
 }
 
@@ -728,8 +748,18 @@ const step=d=>{if(!shops.length)return;select(shops[sel?(sel.n+d+shops.length)%s
 $("bPrev").onclick=()=>{stopTour();step(-1)};$("bNext").onclick=()=>{stopTour();step(1)};
 $("bFwd").onclick=()=>{stopTour();walk(2.5)};$("bBack").onclick=()=>{stopTour();walk(-2.5)};
 $("bTurn").onclick=()=>{stopTour();flyTo({...cam,yaw:cam.yaw+Math.PI/2},600)};
-function stopTour(){if(tour){tour=0;$("bTour").textContent="▶ Auto tour"}}
-$("bTour").onclick=()=>{if(tour)return stopTour();tour=1;tourAt=0;$("bTour").textContent="⏸ Stop tour"};
+function stopTour(){
+  tour=0;
+  autoWalk=false;
+  $("bTour").textContent="▶ Auto walk";
+}
+
+$("bTour").onclick=()=>{
+  autoWalk=!autoWalk;
+  tour=0;
+  $("bTour").textContent=
+    autoWalk?"⏸ Stop walk":"▶ Auto walk";
+};
 $("bNight").onclick=()=>{night=!night;$("bNight").textContent=night?"☀️ Day":"🌙 Night"};
 
 /* ============ UI ============ */
@@ -981,6 +1011,8 @@ shops = c.slug === "all-categories"
  },1800);
 }
 
+autoWalk=true;
+$("bTour").textContent="⏸ Stop walk";
 /* ============ SHOP SHARE ROUTE ============ */
 
 let curHash="";
