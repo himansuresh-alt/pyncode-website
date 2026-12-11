@@ -66,8 +66,46 @@ footer{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
  #nav button{min-height:36px;padding:6px 9px;font-size:10px}
 }
 
-</style></head><body>
-<title>Pyncode Virtual World | Explore Local Shops in 3D</title>
+</style>
+<style id="old-pyncode-shell">
+:root{--ink:#0e1322;--bg:#f2f4f9;--line:#e3e7ef;--mut:#6a7388;--b1:#ff7a1a;--b2:#ff3d6e;--ok:#12a150;--wa:#1faa59}
+html,body{height:100%;width:100%;overflow:hidden;background:#0e1322;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#0e1322}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.header{position:absolute;top:0;left:0;right:0;z-index:20;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),#0e1322;color:#fff;border-bottom:1px solid #ffffff20}
+.logo{display:flex;align-items:center;font-size:20px;font-weight:800;letter-spacing:-.5px}.pyn{color:#ff7a1a}
+.head-actions{display:flex;gap:6px}.head-actions a{text-decoration:none}.btn-dark,.btn-wa{height:36px;padding:0 12px;border:0;border-radius:10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#fff}.btn-dark{background:#222b40}.btn-wa{background:#1faa59}
+.hero{position:absolute;z-index:15;top:58px;left:0;right:0;padding:13px 0 12px;background:radial-gradient(900px 300px at 85% -10%,rgba(255,61,110,.38),transparent 60%),radial-gradient(700px 300px at 0 110%,rgba(255,122,26,.28),transparent 60%),#0e1322;color:#fff;border-radius:0 0 20px 20px}
+.hero .wrap{max-width:1100px;margin:auto;padding:0 14px}.hero h1{font-size:clamp(20px,4vw,29px);font-weight:800;letter-spacing:-.7px;line-height:1.1}.hero p{display:none}
+.search-box{margin-top:10px;display:flex;gap:6px;padding:3px;background:#fff;border-radius:12px;box-shadow:0 8px 22px #0004}.search-box .ic{width:18px;height:18px;align-self:center;margin-left:9px;color:#ff3d6e}.pincode-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0e1322;font-size:14px;font-weight:600}.search-btn{height:35px;padding:0 16px;border:0;border-radius:9px;background:linear-gradient(135deg,#ff7a1a,#ff3d6e);color:#fff;font-weight:800;font-size:12px}
+main.wrap{
+  position:absolute;
+  z-index:15;
+  top:190px;
+  left:0;
+  right:0;
+  max-width:100%;
+  padding:0 12px;
+  pointer-events:none;
+}
+
+.sec-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 7px;
+  color:#fff;
+  pointer-events:auto;
+}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 18px));height:60px;display:flex;gap:4px;padding:5px;background:rgba(14,19,34,.97);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 12px 32px #0007}.bottom-nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:15px;color:#aab2c8;font-size:9px;font-weight:700}.bottom-nav-item .nav-icon{font-size:17px}.bottom-nav-item.active{background:#fff;color:#0e1322}
+#threeDControls{position:fixed;z-index:18;left:0;right:0;bottom:76px;padding:5px 10px 6px;background:linear-gradient(0deg,#0e1322dd,transparent);pointer-events:none}#threeDControls #nav,#threeDControls #strip{pointer-events:auto}#nav{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 0 5px;scrollbar-width:none}#nav button{flex:none;min-height:32px;padding:6px 9px;border-radius:9px;font-size:9px;background:#fff;color:#0e1322}#strip{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:1px 0 3px;scrollbar-width:none}#strip button{min-height:28px;padding:5px 9px;font-size:9px;border-radius:99px}#strip button[aria-current=true]{background:#0e1322;color:#fff;border:1px solid #ff7a1a}
+#cats{z-index:60!important;padding-top:20px;background:linear-gradient(145deg,#0e1322f5,#222b40f7)}#cats h1{color:#ffb078!important}#cats .wrap{background:#101a2c;border:1px solid #ffffff22}#cats p{color:#e4e8f1!important}
+#panel,#cart{z-index:40!important}#tip{z-index:45!important}
+@media(max-width:600px){.header{height:54px}.logo{font-size:17px}.hero{top:54px;padding:10px 0}.hero h1{font-size:20px}.head-actions .btn-dark{display:none}main.wrap{top:160px;padding:0 10px}.sec-head{margin-bottom:5px}.chip{height:29px;padding:0 10px;font-size:9px}#threeDControls{bottom:70px;padding-left:7px;padding-right:7px}#nav{justify-content:flex-start}#nav button{font-size:8px;padding:6px 8px}.bottom-nav{height:56px}.bottom-nav-item .nav-icon{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head><body>
+<title>Pyncode | Explore Local Shops in 3D</title>
 <meta name="claude:search" content="A 3D shopping street in the browser with 24 shop categories. Pick a category, walk or look around 360 degrees, click a shop to see details, products and a shareable link. Virtual market, 3D mall, street view shopping, sample data.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Hind+Madurai:wght@400;600&display=swap">
@@ -131,30 +169,43 @@ h2{font:800 23px/1.2 var(--disp);margin:6px 0 2px;color:var(--enamel);text-wrap:
 <div id="app">
 <canvas id="gl" aria-label="3D shopping street"></canvas>
 <div id="err">3D view is not supported in this browser. Please open this prototype in the latest Chrome.</div>
-<header>
-  <div class="board"><b id="stName">Pyncode Virtual World</b><span id="stSub"></span></div>
-  <button class="pri" id="bCats">☰ Categories</button>
-  <span class="sp"></span>
-  <button id="bNight">🌙 Day / Night</button>
-  <button id="bCart">🛒 <span id="cn">0</span></button>
-</header>
-<footer>
-  <div id="hint">Drag to look around 360° · W/S or Walk buttons to move · Tap a shop to explore</div>
-  <div class="row" id="nav">
-    <button id="bPrev">◀ Previous shop</button>
-    <button id="bBack" aria-label="Walk backward">▼ Back</button>
-    <button id="bFwd" aria-label="Walk forward">▲ Walk</button>
-    <button id="bTurn">⟳ Turn 90°</button>
-    <button id="bTour">▶ Auto tour</button>
-    <button id="bNext">Next shop ▶</button>
+<header class="header">
+  <div class="logo" onclick="window.location.href='index.html'" aria-label="Pyncode.in Home">
+    
+    <div><span class="pyn">PYN</span>CODE</div>
   </div>
-  <div id="strip"></div>
-</footer>
+  <div class="head-actions">
+    <a href="list-your-shop.html" class="btn-dark">+ Add Shop</>
+ <a href="shopowner-upload-login.html" class="btn-wa">Login</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Discover. Connect. Grow..</h1>
+
+    <div class="search-box">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <input type="text" id="pincodeInput" class="pincode-input" placeholder="Search by pincode" inputmode="numeric" maxlength="6" aria-label="Pincode">
+      <button type="button" id="searchButton" class="search-btn">Search</button>
+    </div>
+
+  </div>
+</section>
+
+<main class="wrap"><div class="sec-head"><div class="sec-title">Browse categories</div><button type="button" class="view-all" id="showAllCategories">Categories ▾</button></div><div class="category-filter" id="categoryFilter"></div></main>
+<div class="board" style="display:none"><b id="stName">Pyncode Shops</b><span id="stSub"></span></div><button id="bCats" hidden></button><button id="bNight" hidden></button><button id="bCart" hidden><span id="cn">0</span></button>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="shops.html" class="bottom-nav-item active"><span class="nav-icon">🏪</span><span>Shops</span></a>
+  <a href="services_matched.html" class="bottom-nav-item"><span class="nav-icon">🛠️</span><span>Services</span></a>
+  <a href="nearby-shops.html" class="bottom-nav-item"><span class="nav-icon">📱</span><span>QR Stores</span></a>
+</nav>
+<div id="threeDControls"><div class="row" id="nav"><button id="bPrev">◀ Previous</button><button id="bBack" aria-label="Walk backward">▼ Back</button><button id="bFwd" aria-label="Walk forward">▲ Walk</button><button id="bTurn">⟳ Turn</button><button id="bTour">▶ Auto tour</button><button id="bNext">Next ▶</button></div><div id="strip"></div></div>
 <div id="tip"></div>
 <aside id="panel" hidden></aside>
 <aside id="cart" hidden></aside>
 <div id="cats" hidden><div class="wrap">
-  <h1>Pyncode Virtual World</h1><div style="display:inline-flex;margin:10px 0 2px;padding:5px 10px;border:1px solid #c7a66a88;border-radius:30px;color:#e0c58f;font-size:10px;font-weight:800;letter-spacing:1px">INTERACTIVE 3D DEMO</div>
+  <h1>Browse Pyncode Shops</h1><div style="display:inline-flex;margin:10px 0 2px;padding:5px 10px;border:1px solid #c7a66a88;border-radius:30px;color:#e0c58f;font-size:10px;font-weight:800;letter-spacing:1px">INTERACTIVE 3D DEMO</div>
   <p>Explore every registered Pyncode shop. Choose any category to enter the common 3D shopping street. All registered shops appear together. Tap any shop to view its details.</p>
   <input id="q" placeholder="Search streets: fashion, mobiles, grocery..." aria-label="Search categories">
   <div id="grid"></div>
@@ -165,13 +216,13 @@ h2{font:800 23px/1.2 var(--disp);margin:6px 0 2px;color:var(--enamel);text-wrap:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
-/* ============ LIVE PYNCODE SHOP DATA ============ */
+  /* ============ LIVE PYNCODE SHOP DATA ============ */
 const SUPABASE_URL="https://mtuspuehsxsjoaxoenen.supabase.co";
 const SUPABASE_KEY="sb_publishable_JpopjwDVjFvsDjXeG_56NQ_k3nA2mU6";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const CATEGORY_NAMES=["Home Appliances", "Mobile Showrooms", "EV Bike Showrooms", "Bike Showrooms", "Car Showrooms", "Furnitures", "Battery Shops", "Men's Clothing", "Women's Clothing", "New Born Babies Shops", "Toys Showrooms", "Utensils & Cookware", "Mattress & Bedding", "Ethnic Wear Showroom", "Ayurvedic & Herbals", "Nutrition & Supplements", "Electrics & Electronics", "Hardware", "Paint Shops", "Cleaning Products", "Pharmacy/Medicals", "Fitness Equipments", "Building Materials", "Books & Stationary", "Garden & Plants", "Gift Shops", "Pooja & Religious Shops", "Opticals & Sunglasses", "Jewellery Showrooms", "Footwares", "Modular Kitchen", "Flooring & Tiles", "Printers & Scanners", "Home Theatre & Audio", "Computers & Laptops", "CCTV & Security", "Mobile Accessories", "Car Detailing Showrooms", "Tyre Shops", "Bike Service Shops", "Car Service Shops", "Home Appliances Service", "Cycle Showrooms", "Hospitals", "Interior Designers", "Doors & Windows Shops", "Salon & Spa", "Photography Studios", "Bakery & Cake Shops", "Pet Shops & Vet", "Solar Panel Shops", "Coaching & Tuition Centers", "Hotels & Resorts", "Wedding Halls / Kalyana Mandapam", "Musical Instruments", "Gaming Zones", "Seeds & Fertilizer Shops", "Insurance Offices", "Loan & Finance Companies", "Play Schools & Kindergarten", "Freelancers", "Franchise Outlets", "Real Estate", "Used Car & Bikes Dealers", "Men's/Women's Accessories", "Sandhai / Market Place", "Travel & Tour Services", "Wedding & Events Services", "Digital Marketing Agencies", "Manpower / Staffing Services", "Construction & Contractors", "Online Business", "Courier Services", "Manufacturer & Suppliers"];
 const MODEL_RULES=[
- [/car|vehicle|auto|tyre/i,"car"],[/bike|cycle|scooter|ev /i,"bike"],[/mobile|phone|accessor/i,"phone"],[/computer|laptop|printer|scanner|cctv|security|electronics/i,"laptop"],
+ [/home appliance|appliance/i,"appl"],[/car|vehicle|auto|tyre/i,"car"],[/bike|cycle|scooter|ev/i,"bike"],[/mobile|phone|accessor/i,"phone"],[/computer|laptop|printer|scanner|cctv|security|electronics/i,"laptop"],
  [/furniture|mattress|bedding|interior|modular kitchen/i,"sofa"],[/saree|silk|ethnic|clothing|wear|garment|footwear|footware|shoe/i,"dress"],[/jewel/i,"jewel"],[/grocery|market|sandhai|supplier|manufacturer/i,"grocery"],
  [/bakery|cake|sweet|hotel|restaurant|food/i,"bakery"],[/medical|pharmacy|hospital|ayurvedic|herbal|nutrition/i,"medical"],[/optical|sunglass/i,"optical"],[/book|station|coaching|tuition|school/i,"books"],
  [/toy|gaming|play school/i,"toys"],[/sport|fitness/i,"sports"],[/hardware|tool|building|construction|door|window|flooring|tile|paint|cleaning|garden|seed|fertilizer/i,"tools"],
@@ -223,7 +274,7 @@ async function loadLiveShops(){
   grid();
   const h=location.hash.slice(1);
   if(h)route();
-  else {$("cats").hidden=false;openCat(CATS.find(c=>c.count>0)||CATS[0])}
+  else {$("cats").hidden=true;showAllShops()}
  }catch(e){
   console.error("Pyncode shops load failed",e);
   $("stSub").textContent="Could not load live shops · Check connection";
@@ -453,7 +504,7 @@ function buildStreet(){
   const keep=buf;buf=[];
   quad([-5,6.5,z+.05],[5,6.5,z+.05],[5,7.75,z+.05],[-5,7.75,z+.05],"#fff",.85);
   quad([5,6.5,z-.05],[-5,6.5,z-.05],[-5,7.75,z-.05],[5,7.75,z-.05],"#fff",.85);
-  signs.push({m:mesh(),t:signTex(cat.name+(cat.name==="All Categories"?"":" Street"),"PYNCODE VIRTUAL WORLD",cat.color||"#174b3d")});buf=keep;
+  signs.push({m:mesh(),t:signTex(cat.name+(cat.name==="All Categories"?"":" Street"),"PYNCODE LOCAL SHOPS",cat.color||"#174b3d")});buf=keep;
  }
  world=mesh();
 }
@@ -605,7 +656,7 @@ function strip(){
   }));
  });
  const hidden=!!sel&&cv.clientWidth<=700;
- s.hidden=false;document.querySelector("footer").hidden=hidden;
+ s.hidden=false;const dock=document.getElementById("threeDControls");if(dock)dock.hidden=hidden;
 }
 
 function renderPanel(){
@@ -811,7 +862,7 @@ shops = c.slug === "all-categories"
 
  $("stName").textContent=c.name+" Street";
  $("stSub").textContent=
- "Pyncode Virtual World · "+shops.length+" live registered shops";
+ "Pyncode Shops · "+shops.length+" live registered shops";
 
  // Build the selected category's 3D street
  buildStreet();
@@ -895,6 +946,47 @@ Promise.race([
  fonts,
  new Promise(r=>setTimeout(r,1500))
 ]).catch(()=>{}).then(start);
+
+// Pyncode legacy header/category controls wired to the live 3D street.
+function renderPyncodeCategoryChips(){
+ const box=document.getElementById("categoryFilter"); if(!box)return; box.innerHTML="";
+ const all=document.createElement("button"); all.className="chip active"; all.textContent="All Shops"; all.dataset.category="all"; all.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));all.classList.add("active");showAllShops();}; box.appendChild(all);
+ CATS.forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c.name;b.dataset.category=c.name;b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");showCategoryShops(c);};box.appendChild(b);});
+}
+function runPincodeSearch(){
+ const input=document.getElementById("pincodeInput");
+ const value=(input?.value||"").trim();
+ if(!/^\d{6}$/.test(value)){
+  alert("Please enter a valid 6 digit pincode.");
+  input?.focus();
+  return;
+ }
+ const matched=liveShops.filter(s=>String(s.pincode||"").trim()===value);
+ if(!matched.length){
+  alert("No registered shops found for this pincode.");
+  return;
+ }
+ stopTour();
+ cat={name:"Pincode "+value,slug:"pincode-"+value,color:"#174b3d",model:"grocery",i:1000,items:[]};
+ shops=shopsOfAllFrom(matched);
+ sel=null;inside=false;
+ $("cats").hidden=true;$("panel").hidden=true;$("cart").hidden=true;
+ $("stName").textContent="Pincode "+value;
+ $("stSub").textContent=shops.length+" shops found";
+ buildStreet();strip();
+ cam.x=0;cam.y=4.2;cam.z=17;cam.yaw=0;cam.pitch=0;
+ flyTo({x:0,y:3,z:5,yaw:0,pitch:.02},1200);
+ setHash(cat.slug);
+}
+function shopsOfAllFrom(rows){return rows.map((s,n)=>({key:String(s.id||"pin-shop-"+(n+1)),id:s.id,n,name:s.name||"Unnamed Shop",rating:s.rating||"",reviews:0,hours:[8,21],phone:s.phone||"",whatsapp:s.whatsapp||s.phone||"",address:[s.location,s.address].filter(Boolean).join(" · ")||"Address not provided",offer:"",items:[],web:s.website_url||"",image:s.image||"",category:s.category,pincode:s.pincode||"",model:modelFor(s.category||"Business"),color:(CATS.find(c=>c.name.toLowerCase()===String(s.category||"").toLowerCase())||{}).color||"#2b8a3e"}));}
+document.getElementById("searchButton")?.addEventListener("click",runPincodeSearch);document.getElementById("pincodeInput")?.addEventListener("keydown",e=>{if(e.key==="Enter")runPincodeSearch()});
+document.getElementById("showAllCategories")?.addEventListener("click",()=>{
+  stopTour();
+  document.getElementById("panel").hidden=true;
+  document.getElementById("cart").hidden=true;
+  document.getElementById("cats").hidden=false;
+  grid(document.getElementById("q").value);
+});
 </script>
 
 <style id="pyncode-premium-final">
