@@ -1,4 +1,3 @@
-
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){
 display:none!important}
 /* ===== PYNCODE VIRTUAL WORLD — PREMIUM VISUAL SKIN ===== */
@@ -66,6 +65,14 @@ footer{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
  #nav button{min-height:36px;padding:6px 9px;font-size:10px}
 }
 
+
+#adManager{position:fixed;inset:0;z-index:100;background:#06140fbb;backdrop-filter:blur(10px);display:grid;place-items:center;padding:14px;overflow:auto}
+#adManager[hidden]{display:none!important}.ad-manager-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#f8f7ef;color:#17372c;border:1px solid #c7a66a;border-radius:22px;padding:18px;box-shadow:0 25px 80px #0008}
+.ad-manager-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ad-manager-head small{font-weight:900;letter-spacing:1.5px;color:#987642}.ad-manager-head h2{margin:5px 0;font-size:22px}.ad-manager-head p{margin:0 0 14px;color:#68786e;font-size:12px}.ad-manager-head button{min-width:38px;background:#e9eee5}
+#adForm{display:grid;gap:10px}#adForm label{display:grid;gap:5px;font-size:11px;font-weight:800;color:#355344}#adForm input,#adForm select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d6dfd3;border-radius:10px;background:#fff;color:#17372c;font:600 13px system-ui}
+#adPreview{height:135px;border:1px dashed #b6c3b4;border-radius:12px;background:#e9eee5;display:grid;place-items:center;overflow:hidden;color:#748176;font-size:11px}#adPreview img{width:100%;height:100%;object-fit:contain}.ad-save{background:#174b3d;color:#fff;border:0;padding:12px;border-radius:11px;font-weight:900}
+.ad-list-head{display:flex;justify-content:space-between;margin:18px 0 8px;font-size:12px}.ad-list-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #e2e7dc;font-size:11px}.ad-list-row img{width:54px;height:38px;object-fit:cover;border-radius:6px;background:#e9eee5}.ad-list-row div{flex:1;min-width:0}.ad-list-row b,.ad-list-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ad-list-row small{color:#78847b}.ad-list-row button{min-height:30px;padding:5px 9px;background:#f5e4df;color:#9a352b;border-color:#ebc9c0}.ad-demo-note{font-size:10px;line-height:1.5;color:#7a8279;background:#edf1e8;padding:9px;border-radius:9px;margin-bottom:0}
+@media(max-width:700px){#adManager{padding:8px}.ad-manager-card{padding:14px;border-radius:18px}.ad-manager-head h2{font-size:18px}#bManageAds{font-size:9px;padding:6px}}
 </style>
 <style id="old-pyncode-shell">
 :root{--ink:#0e1322;--bg:#f2f4f9;--line:#e3e7ef;--mut:#6a7388;--b1:#ff7a1a;--b2:#ff3d6e;--ok:#12a150;--wa:#1faa59}
@@ -163,7 +170,7 @@ a{
 
 </style>
 </head><body>
-<title>Pyncode | Explore Local Shops in 3D</title>
+<title>Pyncode | Endless Smart Shopping Street</title>
 <meta name="claude:search" content="A 3D shopping street in the browser with 24 shop categories. Pick a category, walk or look around 360 degrees, click a shop to see details, products and a shareable link. Virtual market, 3D mall, street view shopping, sample data.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Hind+Madurai:wght@400;600&display=swap">
@@ -194,6 +201,16 @@ padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-
 #strip button[aria-current=true]{background:var(--enamel);color:var(--paper)}
 #hint{align-self:center;background:#14202bcc;color:#fff;font-size:12px;border-radius:20px;padding:3px 12px;text-align:center}
 #tip{position:absolute;display:none;pointer-events:none;background:var(--paper);border-radius:6px;padding:4px 10px;font-weight:600;transform:translate(-50%,-130%);white-space:nowrap}
+
+/* Touch-friendly lateral street navigation */
+.lane-controls{position:absolute;z-index:7;left:12px;right:12px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.lane-controls button{pointer-events:auto;width:46px;height:54px;border-radius:16px;background:#123d32e8;color:#f8f7ef;border:1px solid #c7a66a;box-shadow:0 8px 24px #0005;font-size:22px;backdrop-filter:blur(8px)}
+.lane-controls button:active{transform:scale(.94)}
+@media(max-width:700px){.lane-controls{left:8px;right:8px}.lane-controls button{width:40px;height:48px}}
+.look-controls{position:absolute;z-index:8;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #c7a66a88;border-radius:18px;background:#102f27dc;backdrop-filter:blur(10px);box-shadow:0 8px 24px #0005;color:#f7f3e8;font:800 9px system-ui;letter-spacing:1px}
+.look-controls button{width:43px;height:43px;min-height:43px;padding:0;border-radius:13px;background:#f8f6ed;color:#174b3d;font-size:25px;border:1px solid #d5bd89}
+.look-controls button:active{background:#d7bd83;transform:scale(.94)}
+@media(max-width:700px){.look-controls{right:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}.look-controls button{width:40px;height:40px;min-height:40px}}
 #cats{position:absolute;inset:0;background:#0b1620e6;overflow:auto;z-index:5;
 padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:900px;margin:0 auto}
@@ -268,7 +285,7 @@ h2{font:800 23px/1.2 var(--disp);margin:6px 0 2px;color:var(--enamel);text-wrap:
 <div id="err">3D view is not supported in this browser. Please open this prototype in the latest Chrome.</div>
 <header class="header">
   <div class="logo" onclick="window.location.href='index.html'" aria-label="Pyncode.in Home">
-    
+
     <div>S H O P S</div>
   </div>
   <div class="head-actions">
@@ -297,8 +314,25 @@ h2{font:800 23px/1.2 var(--disp);margin:6px 0 2px;color:var(--enamel);text-wrap:
   <a href="services_matched.html" class="bottom-nav-item"><span class="nav-icon">🛠️</span><span>Services</span></a>
   <a href="nearby-shops.html" class="bottom-nav-item"><span class="nav-icon">📱</span><span>QR Stores</span></a>
 </nav>
-<div id="threeDControls"><div class="row" id="nav"><button id="bPrev">◀ Previous</button><button id="bBack" aria-label="Walk backward">▼ Back</button><button id="bFwd" aria-label="Walk forward">▲ Walk</button><button id="bTurn">⟳ Turn</button><button id="bTour">▶ Auto tour</button><button id="bNext">Next ▶</button></div><div id="strip"></div></div>
+<div id="threeDControls"><div class="row" id="nav"><button id="bPrev">◀ Previous</button><button id="bBack" aria-label="Walk backward">▼ Back</button><button id="bFwd" aria-label="Walk forward">▲ Walk</button><button id="bTurn">⟳ Turn</button><button id="bTour" class="pri" title="Street continuously moves">● LIVE WALK</button><button id="bAds">📢 Ads ON</button><button id="bManageAds">＋ Manage Ads</button><button id="bNext">Next ▶</button></div><div id="strip"></div></div>
 <div id="tip"></div>
+<div class="lane-controls" aria-label="Move across the street"><button id="laneLeft" type="button" aria-label="Move left">‹</button><button id="laneRight" type="button" aria-label="Move right">›</button></div>
+<div class="look-controls" aria-label="Look around"><button id="lookLeft" type="button" aria-label="Rotate view left">↶</button><span>LOOK</span><button id="lookRight" type="button" aria-label="Rotate view right">↷</button></div>
+<div id="adManager" hidden>
+ <div class="ad-manager-card">
+  <div class="ad-manager-head"><div><small>PYNCODE AD STUDIO</small><h2>Street Advertisement Manager</h2><p>Upload a poster. Preview it on the 3D shop building.</p></div><button type="button" id="closeAdManager" aria-label="Close">✕</button></div>
+  <form id="adForm">
+   <label>Advertisement title<input id="adTitle" required maxlength="45" placeholder="Example: Mega Summer Sale"></label>
+   <label>Offer / subtitle<input id="adOffer" maxlength="70" placeholder="Up to 50% OFF • This weekend"></label>
+   <label>Display on<select id="adShop" required><option value="">Choose a shop</option></select></label>
+   <label>Upload poster image<input id="adImage" type="file" accept="image/*" required></label>
+   <div id="adPreview"><span>Poster preview will appear here</span></div>
+   <button class="ad-save" type="submit">Publish to Street</button>
+  </form>
+  <div class="ad-list-head"><b>Published advertisements</b><span id="adCount">0 active</span></div><div id="adList"></div>
+  <p class="ad-demo-note">Prototype mode: ads are saved in this browser only. Live public ads need Supabase Storage + database connection.</p>
+ </div>
+</div>
 <aside id="panel" hidden></aside>
 <aside id="cart" hidden></aside>
 <div id="cats" hidden><div class="wrap">
@@ -460,6 +494,38 @@ function draw(m,x=0,y=0,z=0,a=0,tex=null,hi=0){
  if(tex)gl.bindTexture(gl.TEXTURE_2D,tex);
  gl.drawArrays(gl.TRIANGLES,0,m.n);
 }
+/* Premium digital advertising artwork for facade and overhead screens */
+function adTex(title,sub,color,tag="FEATURED BRAND"){
+ const c=document.createElement("canvas");c.width=1024;c.height=320;const g=c.getContext("2d");
+ const grad=g.createLinearGradient(0,0,1024,320);grad.addColorStop(0,"#102b23");grad.addColorStop(.58,color||"#174b3d");grad.addColorStop(1,"#0b1714");
+ g.fillStyle=grad;g.fillRect(0,0,1024,320);
+ g.fillStyle="rgba(255,255,255,.07)";g.beginPath();g.arc(900,30,250,0,Math.PI*2);g.fill();
+ g.strokeStyle="#d8bd85";g.lineWidth=8;g.strokeRect(10,10,1004,300);
+ g.fillStyle="#e8d3a4";g.font="800 25px Arial";g.textAlign="left";g.fillText(tag,48,58);
+ g.fillStyle="#fffdf5";g.textAlign="center";g.textBaseline="middle";
+ let size=104;do{g.font=`900 ${size}px Arial`;size-=3}while(g.measureText(title).width>900&&size>40);
+ g.fillText(title,512,158);g.fillStyle="#f2dfb6";g.font="600 35px Arial";g.fillText(sub,512,252);
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);return t;
+}
+
+const AD_STORE_KEY="pyncode-street-ads-demo-v1";
+let streetAds=[];try{streetAds=JSON.parse(localStorage.getItem(AD_STORE_KEY)||"[]")}catch(e){streetAds=[]}
+const adImageCache=new Map();
+function persistStreetAds(){try{localStorage.setItem(AD_STORE_KEY,JSON.stringify(streetAds))}catch(e){alert("Browser storage full. Try a smaller poster image.")}}
+function activeStreetAds(){return streetAds.filter(a=>!a.expired)}
+function textureForStreetAd(ad, fallbackTitle, fallbackSub, color){
+ if(!ad)return adTex(fallbackTitle,fallbackSub,color,"LOCAL BUSINESS SPOTLIGHT");
+ let img=adImageCache.get(ad.id);
+ if(!img){img=new Image();adImageCache.set(ad.id,img);img.onload=()=>{if(world)buildStreet()};img.src=ad.image;return adTex(ad.title||fallbackTitle,ad.offer||fallbackSub,color,"LIVE STREET ADVERTISEMENT")}
+ const c=document.createElement("canvas");c.width=1024;c.height=320;const g=c.getContext("2d");
+ g.fillStyle="#102b23";g.fillRect(0,0,1024,320);g.drawImage(img,0,0,1024,320);
+ g.fillStyle="rgba(5,20,14,.72)";g.fillRect(0,245,1024,75);g.fillStyle="#fff";g.font="800 38px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(ad.title||fallbackTitle,512,265,960);
+ g.fillStyle="#f2dfb6";g.font="600 22px Arial";g.fillText(ad.offer||fallbackSub,512,300,960);
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);return t;
+}
+
 function signTex(title,sub,color){
  const c=document.createElement("canvas");c.width=1024;c.height=128;const g=c.getContext("2d");
  g.fillStyle=color;g.fillRect(0,0,1024,128);g.strokeStyle="#ffd35a";g.lineWidth=8;g.strokeRect(6,6,1012,116);
@@ -524,7 +590,7 @@ const MODELS={
  jewel(r){for(const x of [-2,0,2]){box(x,0,-2,1.4,.85,.8,"#5c0a14");box(x,.85,-2,1.45,.05,.85,"#ffd43b",1);for(let i=-1;i<2;i++){cyl(x+i*.4,.9,-2,.14,.04,"#ffe066",1);cyl(x+i*.4,.94,-2,.08,.03,"#5c0a14")}
    box(x,1.2,-4.35,1.2,1.5,.06,"#ffe8a1",1);cyl(x,1.5,-4.2,.22,.7,"#5c0a14",0,.12);cyl(x,1.95,-4.2,.25,.07,"#fab005",1,.2)}},
  shoe(r){for(let s=0;s<4;s++){box(0,.5+s*.6,-4.25,6,.05,.4,"#dee2e6");for(let x=-2.7;x<2.8;x+=.6){const c=PAL[Math.floor(r()*7)];box(x,.55+s*.6,-4.2,.4,.13,.22,c);box(x-.1,.68+s*.6,-4.2,.18,.1,.2,c)}}
-   for(const x of [-1.8,1.8]){cyl(x,0,-1.8,.6,.55,"#f1f3f5");box(x-.15,.55,-1.8,.2,.15,.5,"#c92a2a");box(x+.15,.55,-1.8,.2,.15,.5,"#c92a2a")}},
+   for(const x of [-1.8,1.8]){cyl(x,0,-1.8,.6,.55,"#f1f3f5");box(x-.15,.55,-1.8,.2,.15,.5,"#a9825c");box(x+.15,.55,-1.8,.2,.15,.5,"#c92a2a")}},
  grocery(r){shelves(0,-4.2,6.4,r);for(const x of [-2,1.1])shelves(x,-2.6,1.9,r,x>0);for(let i=0;i<4;i++){cyl(-3+i*.55,0,-.7,.24,.5,"#d9b382");cyl(-3+i*.55,.5,-.7,.2,.07,["#e03131","#fab005","#f1f3f5","#5c3a1e"][i])}},
  bakery(r){shelves(0,-4.2,6,r,1);box(0,0,-2,5,.9,.8,"#7a4a22");box(0,.9,-2,5.1,.05,.9,"#fff3bf");for(let x=-2.2;x<2.3;x+=.55){cyl(x,.95,-1.85,.18,.12,["#e8590c","#fab005","#7c2d12","#ffa8a8"][Math.floor(r()*4)]);cyl(x,.95,-2.2,.14,.2,"#fcc419")}},
  food(r){for(const [x,z] of [[-2,-1.5],[1.8,-1.5],[-2,-3.3],[1.8,-3.3]]){cyl(x,0,z,.08,.75,"#555");cyl(x,.75,z,.65,.06,"#c92a2a");for(const d of [-.9,.9]){box(x+d,0,z,.4,.45,.4,"#8d5524");box(x+d*1.2,.45,z,.06,.5,.4,"#8d5524")}cyl(x-.2,.81,z,.2,.03,"#2f9e44");cyl(x+.22,.81,z,.08,.14,"#dee2e6")}},
@@ -548,7 +614,7 @@ const MODELS={
 let base, sub, roadWalker=null, autoWalk=false;
 
 /* ============ STREET ============ */
-let cat=null, shops=[], world=null, signs=[], movers=[], night=false, SP=10, END=60;
+let cat=null, shops=[], world=null, signs=[], movers=[], night=false, adsVisible=true, SP=10, END=60;
 function buildStreet(){
  if(world){gl.deleteBuffer(world.b);signs.forEach(s=>{gl.deleteTexture(s.t);gl.deleteBuffer(s.m.b)})}
  signs=[];
@@ -586,6 +652,13 @@ function buildStreet(){
   const keep=buf;buf=[];
   quad([-w/2+.15,3.82,.12],[w/2-.15,3.82,.12],[w/2-.15,4.92,.12],[-w/2+.15,4.92,.12],"#ffffff",.85);
   signs.push({m:mesh(),t:signTex(sh.name,(sh.category||cat.name).toUpperCase()+"  •  SHOP "+(sh.n+1),shopColor),sh});buf=keep;
+  // Large premium advertising screen on each building facade
+  const adKeep=buf;buf=[];
+  box(0,5.05,.16,6.9,1.95,.18,"#172b24");
+  quad([-3.32,5.16,.27],[3.32,5.16,.27],[3.32,6.88,.27],[-3.32,6.88,.27],"#ffffff",.85);
+  const assignedAd=activeStreetAds().find(a=>a.shop===sh.name)||activeStreetAds().find(a=>a.shop==="__ALL__");
+  signs.push({m:mesh(),t:textureForStreetAd(assignedAd,sh.name,((sh.category||cat.name)+"  •  DISCOVER ON PYNCODE").toUpperCase(),shopColor),ad:true,sh});
+  buf=adKeep;
  });
  xf={x:0,z:0,a:0};
  for(let i=0;i<=Math.ceil(shops.length/2);i++)for(const side of [-1,1]){
@@ -594,6 +667,16 @@ function buildStreet(){
   else{cyl(side*5.4,.14,z,.09,4.6,"#343a40");box(side*4.9,4.7,z,1.1,.1,.12,"#343a40");box(side*4.4,4.52,z,.5,.2,.35,"#ffe9a0",1)}
  }
  for(let i=0;i<16;i++){const x=(i%2?1:-1)*(18+R()*10),h=8+R()*14;box(x,0,20-i*(END+30)/16,6,h,6,["#c3b7a8","#aab6c0","#c9b2a6","#b4bfae"][i%4])}
+ // Premium banners spanning across the road at regular intervals
+ for(let i=0;i<Math.max(1,Math.ceil(shops.length/4));i++){
+  const z=-SP*(i*2+1),keep=buf;buf=[];
+  box(0,7.35,z,10.2,.16,.28,"#c7a66a");
+  quad([-4.8,6.25,z+.18],[4.8,6.25,z+.18],[4.8,7.25,z+.18],[-4.8,7.25,z+.18],"#fff",.85);
+  quad([4.8,6.25,z-.18],[-4.8,6.25,z-.18],[-4.8,7.25,z-.18],[4.8,7.25,z-.18],"#fff",.85);
+  const campaignAds=activeStreetAds();const campaignAd=campaignAds.length?campaignAds[i%campaignAds.length]:null;
+  signs.push({m:mesh(),t:textureForStreetAd(campaignAd,i%2?"MEGA OFFERS":"SHOP LOCAL",i%2?"BEST DEALS • NEW ARRIVALS":"DISCOVER STORES NEAR YOU","#174b3d"),ad:true});
+  buf=keep;
+ }
  for(const [z,t] of [[8,1],[-END,0]]){
   for(const side of [-1,1])box(side*7.6,0,z,.5,6.8,.5,cat.color||"#174b3d");box(0,6.3,z,15.7,.2,.4,"#ffd35a");
   const keep=buf;buf=[];
@@ -616,7 +699,7 @@ function buildMovers(){
 
 /* ============ CAMERA ============ */
 
-const cam={x:0,y:3,z:11,yaw:0,pitch:.02};let fly=null,sel=null,inside=false,tour=0,hover=null,offset=[0,0];
+const cam={x:0,y:3,z:11,yaw:0,pitch:.02};let lookYaw=0,lookPitch=.02,lookTurn=0;let fly=null,sel=null,inside=false,tour=0,hover=null,offset=[0,0],laneTarget=0,shopPreviewTimer=null;
 const dir=()=>[-Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.cos(cam.pitch)];
 function flyTo(t,dur=1100){
  while(t.yaw-cam.yaw>Math.PI)t.yaw-=2*Math.PI;
@@ -632,11 +715,17 @@ function viewShop(sh){
  flyTo({x:sh.x-sh.side*d,y:2.9,z:sh.z,yaw:-sh.side*Math.PI/2,pitch:0});
 }
 function select(sh,quiet){
+ if(shopPreviewTimer){clearTimeout(shopPreviewTimer);shopPreviewTimer=null}
  sel=sh;inside=false;renderPanel();viewShop(sh);
  if(!quiet)setHash(sh.key);
  strip();
+ // Brief shop spotlight, then return to the continuously moving street.
+ if(autoWalk){shopPreviewTimer=setTimeout(()=>{if(sel===sh){deselect();autoWalk=true}},5000)}
 }
-function deselect(){sel=null;inside=false;$("panel").hidden=true;strip();setHash(cat.slug)}
+function deselect(){
+ if(shopPreviewTimer){clearTimeout(shopPreviewTimer);shopPreviewTimer=null}
+ sel=null;inside=false;$("panel").hidden=true;strip();setHash(cat.slug);autoWalk=true;
+}
 function goInside(){
  inside=!inside;
  if(inside){const s=sel.side,narrow=cv.clientWidth<=700;
@@ -683,17 +772,19 @@ function frame(now){
  if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;if(sel&&!inside)viewShop(sel)}
  if(fly){let k=Math.min(1,(now-fly.t0)/fly.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   for(const p of ["x","y","z","yaw","pitch"])cam[p]=fly.a[p]+(fly.b[p]-fly.a[p])*e;
-  if(k==1)fly=null}
+  if(k==1){fly=null;lookYaw=cam.yaw;lookPitch=cam.pitch}}
   if(autoWalk&&!fly){
-  cam.x+=(0-cam.x)*Math.min(1,dt*2);
+  cam.x+=(laneTarget-cam.x)*Math.min(1,dt*2);
   cam.y=3;
-  cam.yaw=0;
-  cam.pitch=.02;
+  cam.yaw=lookYaw;
+  cam.pitch=lookPitch;
 
   cam.z-=0.85*dt;
 
-  if(cam.z<=-END+8)
-    flyTo({x:0,y:3,z:5,yaw:0,pitch:.02},1500);
+  if(cam.z<=-END+8){
+    /* Seamless endless street loop: reset position without pausing the walk. */
+    cam.x=laneTarget;cam.y=3;cam.z=5;cam.yaw=lookYaw;cam.pitch=lookPitch;
+  }
   }
  const open=!$("panel").hidden,phone=cv.clientWidth<=700;
  $("app").classList.toggle("po",open);
@@ -706,7 +797,7 @@ function frame(now){
  gl.uniform1f(loc.night,night?1:0);
  gl.uniform3f(loc.eye,cam.x,cam.y,cam.z);gl.uniform3f(loc.sky,...sky);
  if(world)draw(world);
- signs.forEach(s=>draw(s.m,0,0,0,0,s.t,s.sh&&(s.sh===hover||s.sh===sel)?1:0));
+ signs.forEach(s=>{if(!s.ad||adsVisible)draw(s.m,0,0,0,0,s.t,s.sh&&(s.sh===hover||s.sh===sel)?1:0)});
  movers.forEach(m=>{m.z+=m.v*dt;if(m.z>18)m.z=-END-6;if(m.z<-END-6)m.z=18;
   if(sel&&m.walk&&Math.sign(m.x)==sel.side&&Math.abs(m.z-sel.z)<sel.w/2)return;
   draw(m.m,m.x,m.walk?.14+Math.abs(Math.sin(m.z*5))*.05:0,m.z,0)});
@@ -731,7 +822,7 @@ cv.addEventListener("pointermove",e=>{
  const p=ptr.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptr.size==2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)walk((d-pinch)*.04);pinch=d;down.moved=99;return}
  down.moved+=Math.abs(dx)+Math.abs(dy);
- if(down.moved>6){fly=null;cam.yaw+=dx*.005;cam.pitch=Math.max(-.8,Math.min(.8,cam.pitch+dy*.004));$("tip").style.display="none"}
+ if(down.moved>6){fly=null;lookYaw+=dx*.009;lookPitch=Math.max(-.65,Math.min(.55,lookPitch+dy*.006));cam.yaw=lookYaw;cam.pitch=lookPitch;$("tip").style.display="none"}
 });
 const up=e=>{if(ptr.has(e.pointerId)&&down&&down.moved<=6&&e.type=="pointerup"){const s=pick(e.clientX,e.clientY);if(s)select(s)}ptr.delete(e.pointerId);pinch=0};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
@@ -740,7 +831,7 @@ cv.addEventListener("wheel",e=>{e.preventDefault();stopTour();walk(-Math.sign(e.
 addEventListener("keydown",e=>{
  if(e.target.tagName=="INPUT")return;const k=e.key.toLowerCase();
  if(k=="w"||k=="arrowup")walk(1);else if(k=="s"||k=="arrowdown")walk(-1);
- else if(k=="a"||k=="arrowleft"){fly=null;cam.yaw+=.15}else if(k=="d"||k=="arrowright"){fly=null;cam.yaw-=.15}
+ else if(k=="a"||k=="arrowleft"){fly=null;lookYaw+=.18;cam.yaw=lookYaw}else if(k=="d"||k=="arrowright"){fly=null;lookYaw-=.18;cam.yaw=lookYaw}
  else if(k=="escape"){$("cats").hidden=true;$("cart").hidden=true;if(sel)deselect()}else return;
  e.preventDefault();
 });
@@ -748,19 +839,32 @@ const step=d=>{if(!shops.length)return;select(shops[sel?(sel.n+d+shops.length)%s
 $("bPrev").onclick=()=>{stopTour();step(-1)};$("bNext").onclick=()=>{stopTour();step(1)};
 $("bFwd").onclick=()=>{stopTour();walk(2.5)};$("bBack").onclick=()=>{stopTour();walk(-2.5)};
 $("bTurn").onclick=()=>{stopTour();flyTo({...cam,yaw:cam.yaw+Math.PI/2},600)};
+$("laneLeft").onclick=()=>{laneTarget=Math.max(-3.2,laneTarget-1.6);if(!autoWalk)autoWalk=true};
+$("laneRight").onclick=()=>{laneTarget=Math.min(3.2,laneTarget+1.6);if(!autoWalk)autoWalk=true};
+$("lookLeft").onclick=()=>{fly=null;lookYaw+=Math.PI/5;cam.yaw=lookYaw};
+$("lookRight").onclick=()=>{fly=null;lookYaw-=Math.PI/5;cam.yaw=lookYaw};
 function stopTour(){
+  /* Kept for legacy controls; automatic movement must never stop. */
   tour=0;
-  autoWalk=false;
-  $("bTour").textContent="▶ Auto walk";
+  autoWalk=true;
+  $("bTour").textContent="● LIVE WALK";
 }
 
-$("bTour").onclick=()=>{
-  autoWalk=!autoWalk;
-  tour=0;
-  $("bTour").textContent=
-    autoWalk?"⏸ Stop walk":"▶ Auto walk";
-};
+$("bTour").textContent="● LIVE WALK";
+$("bTour").disabled=true;
+$("bTour").setAttribute("aria-label","Street is continuously moving");
 $("bNight").onclick=()=>{night=!night;$("bNight").textContent=night?"☀️ Day":"🌙 Night"};
+$("bAds").onclick=()=>{adsVisible=!adsVisible;$("bAds").textContent=adsVisible?"📢 Ads ON":"📢 Ads OFF"};
+
+function refreshAdManager(){
+ const select=$("adShop"),current=select.value;select.innerHTML='<option value="">Choose a shop</option><option value="__ALL__">All buildings (street-wide campaign)</option>'+shops.map(sh=>'<option value="'+esc(sh.name)+'">'+esc(sh.name)+'</option>').join("");if([...select.options].some(o=>o.value===current))select.value=current;
+ const list=$("adList"),ads=activeStreetAds();$("adCount").textContent=ads.length+" active";list.innerHTML=ads.length?ads.map(a=>'<div class="ad-list-row"><img src="'+a.image+'" alt=""><div><b>'+esc(a.title)+'</b><small>'+esc(a.shop==="__ALL__"?"All buildings":a.shop)+" · "+esc(a.offer||"No offer text")+'</small></div><button type="button" data-remove-ad="'+a.id+'">Remove</button></div>').join(""):'<p class="note">No published ads yet. Upload your first poster above.</p>';
+ list.querySelectorAll("[data-remove-ad]").forEach(b=>b.onclick=()=>{streetAds=streetAds.filter(a=>a.id!==b.dataset.removeAd);persistStreetAds();refreshAdManager();buildStreet()});
+}
+$("bManageAds").onclick=()=>{$("adManager").hidden=false;refreshAdManager()};$("closeAdManager").onclick=()=>{$("adManager").hidden=true};
+$("adImage").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Please choose an image poster.");return}const r=new FileReader();r.onload=()=>{$("adPreview").innerHTML='<img src="'+r.result+'" alt="Poster preview">'};r.readAsDataURL(f)};
+$("adForm").onsubmit=e=>{e.preventDefault();const f=$("adImage").files&&$("adImage").files[0];if(!f){alert("Please upload a poster image.");return}if(f.size>1800000){alert("For this demo, please use a poster below 1.8 MB.");return}const reader=new FileReader();reader.onload=()=>{const ad={id:"ad-"+Date.now(),title:$("adTitle").value.trim(),offer:$("adOffer").value.trim(),shop:$("adShop").value,image:reader.result};streetAds.push(ad);persistStreetAds();adImageCache.delete(ad.id);refreshAdManager();buildStreet();$("adForm").reset();$("adPreview").innerHTML='<span>Poster preview will appear here</span>';alert("Advertisement published to the 3D street!")};reader.readAsDataURL(f)};
+
 
 /* ============ UI ============ */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -972,15 +1076,17 @@ function openCat(c){
  cat=c;
 
  // Filter shops only for selected category
- 
+
 shops = c.slug === "all-categories"
  ? shopsOfAll()
  : shopsOf(c);
 
 
+ if(shopPreviewTimer){clearTimeout(shopPreviewTimer);shopPreviewTimer=null}
  sel=null;
  hover=null;
  inside=false;
+ laneTarget=0;
 
  $("panel").hidden=true;
  stopTour();
@@ -1012,7 +1118,8 @@ shops = c.slug === "all-categories"
 }
 
 autoWalk=true;
-$("bTour").textContent="⏸ Stop walk";
+$("bTour").textContent="● LIVE WALK";
+$("bTour").disabled=true;
 /* ============ SHOP SHARE ROUTE ============ */
 
 let curHash="";
@@ -1144,6 +1251,7 @@ footer{z-index:3;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(
 #nav{gap:7px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 1px 5px;scrollbar-width:none}
 #nav::-webkit-scrollbar,#strip::-webkit-scrollbar{display:none}
 #nav button{white-space:nowrap;min-height:40px;padding:9px 12px;font-size:11px}
+#bAds{background:linear-gradient(135deg,#d8bd85,#bd9858);color:#172c23;border-color:#ead6a9}
 #strip{gap:7px;padding:2px 1px 5px;scrollbar-width:none}
 #strip button{min-height:34px;padding:7px 11px;font-size:10px;border-radius:99px;background:#f6f4eb}
 #strip button[aria-current=true]{background:#174b3d;border:1px solid #d6b979;color:#fff}
